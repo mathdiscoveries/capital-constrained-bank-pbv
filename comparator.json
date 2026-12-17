@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity",
+    "CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness",
+    "CapitalConstrainedBankPbv.self_funding_regime",
+    "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+    "CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder",
+    "CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium",
+    "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+    "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+    "CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity",
+    "CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink",
+    "CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone",
+    "CapitalConstrainedBankPbv.charge_off_shock_amplification"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

@@ -1,0 +1,581 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.IsDualFeasible",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → (Fin (N + 1) → ℝ) → Prop",
+      "value": "fun {N : ℕ} (r0 r lam : ℝ) (q : Fin (N + 1) → ℝ) =>\n  (∀ (t : Fin (N + 1)), 1 ≤ q t ∧ q t ≤ 1 + lam) ∧ ∀ (t : Fin N), (1 + r0) / (1 + r) * q t.succ ≤ q t.castSucc"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.IsFeasiblePlan",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (Fin (N + 1) → ℝ) → (Fin (N + 1) → ℝ) → (Fin (N + 1) → ℝ) → Prop",
+      "value": "fun {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ) (H d e : Fin (N + 1) → ℝ) =>\n  (∀ (t : Fin (N + 1)), 0 ≤ H t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧\n    H 0 + d 0 - e 0 = CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g 0 ∧\n      ∀ (t : Fin N),\n        H t.succ - (1 + r0) * H t.castSucc + d t.succ - e t.succ =\n          CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t + 1)",
+      "value_typed": "fun {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ) (H d e : Fin (N + 1) → ℝ) =>\n  (∀ (t : Fin (N + 1)), 0 ≤ H t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧\n    H 0 + d 0 - e 0 = CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g 0 ∧\n      ∀ (t : Fin N),\n        H t.succ - (1 + r0) * H t.castSucc + d t.succ - e t.succ =\n          CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ((↑t : ℕ) + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "CapitalConstrainedBankPbv.IsRawFeasiblePlan.eq_1",
+          "statement": "∀ {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ) (Kplus d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsRawFeasiblePlan K₀ A₀ cBar rho r0 g Kplus d e = ((∀ (t : Fin (N + 1)), cBar * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ) ≤ Kplus t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧ Kplus 0 = K₀ - d 0 + e 0 ∧ ∀ (t : Fin N), Kplus t.succ = Kplus t.castSucc + (rho * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ) + r0 * (Kplus t.castSucc - cBar * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ))) - d t.succ + e t.succ)"
+        }
+      ],
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.IsRawFeasiblePlan",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (Fin (N + 1) → ℝ) → (Fin (N + 1) → ℝ) → (Fin (N + 1) → ℝ) → Prop",
+      "value": "fun {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ) (Kplus d e : Fin (N + 1) → ℝ) =>\n  (∀ (t : Fin (N + 1)), cBar * CapitalConstrainedBankPbv.rwa A₀ g ↑t ≤ Kplus t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧\n    Kplus 0 = K₀ - d 0 + e 0 ∧\n      ∀ (t : Fin N),\n        Kplus t.succ =\n          Kplus t.castSucc +\n                (rho * CapitalConstrainedBankPbv.rwa A₀ g ↑t +\n                  r0 * (Kplus t.castSucc - cBar * CapitalConstrainedBankPbv.rwa A₀ g ↑t)) -\n              d t.succ +\n            e t.succ",
+      "value_typed": "fun {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ) (Kplus d e : Fin (N + 1) → ℝ) =>\n  (∀ (t : Fin (N + 1)), cBar * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ) ≤ Kplus t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧\n    Kplus 0 = K₀ - d 0 + e 0 ∧\n      ∀ (t : Fin N),\n        Kplus t.succ =\n          Kplus t.castSucc +\n                (rho * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ) +\n                  r0 * (Kplus t.castSucc - cBar * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ))) -\n              d t.succ +\n            e t.succ"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.ValidOperatingParams",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop",
+      "value": "fun (N : ℕ) (A₀ cBar rho r0 r lam g gT : ℝ) =>\n  1 ≤ N ∧ 0 < A₀ ∧ 0 < cBar ∧ 0 < rho ∧ 0 < r ∧ 0 ≤ r0 ∧ r0 < r ∧ 0 < lam ∧ -1 < g ∧ -1 < gT ∧ gT < min r (rho / cBar)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.avgShockAmplification",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (K₀ A₀ cBar rho r0 r lam g gT xi : ℝ) =>\n  CapitalConstrainedBankPbv.shockLoss N K₀ A₀ cBar rho r0 r lam g gT xi / (xi * A₀)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.bellmanPiece",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (A₀ cBar rho r0 r lam g : ℝ) (m : ℕ) (b : ℝ) =>\n  have ks := CapitalConstrainedBankPbv.kStar N r0 r lam;\n  if m ≤ ks then\n    CapitalConstrainedBankPbv.shadowLadder r0 r lam m *\n        (b - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m) -\n      (1 + lam) * CapitalConstrainedBankPbv.tailDeficitPV N A₀ cBar rho r g m\n  else\n    b - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks -\n      (1 + lam) * CapitalConstrainedBankPbv.tailDeficitPV N A₀ cBar rho r g ks"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.carw",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (cBar lBar : ℝ) => lBar / cBar"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.coreFranchiseValue",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (A₀ cBar rho r g gT : ℝ) =>\n  cBar * CapitalConstrainedBankPbv.rwa A₀ g N * CapitalConstrainedBankPbv.terminalMultiple (rho / cBar) r gT /\n    (1 + r) ^ N"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.dualBound",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (Fin (N + 1) → ℝ) → ℝ",
+      "value": "fun {N : ℕ} (K₀ A₀ cBar rho r g gT : ℝ) (q : Fin (N + 1) → ℝ) =>\n  ∑ t : Fin (N + 1), q t / (1 + r) ^ ↑t * CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ↑t +\n    CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT",
+      "value_typed": "fun {N : ℕ} (K₀ A₀ cBar rho r g gT : ℝ) (q : Fin (N + 1) → ℝ) =>\n  ∑ t : Fin (N + 1), q t / (1 + r) ^ (↑t : ℕ) * CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t : ℕ) +\n    CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.headroomKnot",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (A₀ cBar rho r0 g : ℝ) (k : ℕ) => ∑ j ∈ Finset.range k, (cBar * g - rho) * A₀ * (1 + g) ^ j / (1 + r0) ^ (j + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.headroomSurplus",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (K₀ A₀ cBar rho g : ℝ) (x : ℕ) =>\n  match x with\n  | 0 => K₀ - cBar * A₀\n  | t.succ => (rho - cBar * g) * CapitalConstrainedBankPbv.rwa A₀ g t"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.hoardingCap",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (A₀ cBar rho r0 r lam g : ℝ) =>\n  if g ≤ rho / cBar then 0\n  else CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (CapitalConstrainedBankPbv.kStar N r0 r lam)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.kStar",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℕ",
+      "value": "fun (N : ℕ) (r0 r lam : ℝ) => {k ∈ Finset.range (N + 1) | 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam k}.sup id"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.naiveMultiple",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (cBar r0 r gT c0 RStar : ℝ) => (CapitalConstrainedBankPbv.reportedRotce cBar r0 c0 RStar - gT) / (r - gT)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.optValue",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (K₀ A₀ cBar rho r0 r lam g gT : ℝ) =>\n  sSup\n    {v : ℝ |\n      ∃ (H : Fin (N + 1) → ℝ) (d : Fin (N + 1) → ℝ) (e : Fin (N + 1) → ℝ),\n        CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e ∧\n          v = CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e}"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.planValue",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (Fin (N + 1) → ℝ) → (Fin (N + 1) → ℝ) → (Fin (N + 1) → ℝ) → ℝ",
+      "value": "fun {N : ℕ} (A₀ cBar rho r lam g gT : ℝ) (H d e : Fin (N + 1) → ℝ) =>\n  ∑ t : Fin (N + 1), (d t - (1 + lam) * e t) / (1 + r) ^ ↑t + H (Fin.last N) / (1 + r) ^ N +\n    CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT",
+      "value_typed": "fun {N : ℕ} (A₀ cBar rho r lam g gT : ℝ) (H d e : Fin (N + 1) → ℝ) =>\n  ∑ t : Fin (N + 1), (d t - (1 + lam) * e t) / (1 + r) ^ (↑t : ℕ) + H (Fin.last N) / (1 + r) ^ N +\n    CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.rCrit",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (r lam gT : ℝ) => r + lam * (r - gT)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.reportedRotce",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (cBar r0 c0 RStar : ℝ) => (cBar * RStar + r0 * (c0 - cBar)) / c0"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.returnOnReqCapital",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a0 a1 cBar lBar w : ℝ) => (a0 + a1 * w) / max (cBar * w) lBar"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.rwa",
+      "type": "ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (A₀ g : ℝ) (t : ℕ) => A₀ * (1 + g) ^ t"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.selfFundingRiskDomain",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → Set ℝ",
+      "value": "fun (a0 a1 cBar lBar gT : ℝ) => {w : ℝ | 0 < w ∧ gT < CapitalConstrainedBankPbv.returnOnReqCapital a0 a1 cBar lBar w}"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.shadowLadder",
+      "type": "ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (r0 r lam : ℝ) (k : ℕ) => (1 + lam) * ((1 + r0) / (1 + r)) ^ k"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.shockLoss",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (K₀ A₀ cBar rho r0 r lam g gT xi : ℝ) =>\n  CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT -\n    CapitalConstrainedBankPbv.optValue N (K₀ - xi * A₀) A₀ cBar rho r0 r lam g gT"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.smoothPeakQ",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (RStar r lam gT x : ℝ) =>\n  ↑N * (CapitalConstrainedBankPbv.terminalMultiple RStar r gT - (1 + lam)) +\n    (1 + lam) * (RStar - r) / (1 + r) * ∑ j ∈ Finset.Ico 1 N, (↑N - ↑j) / x ^ j",
+      "value_typed": "fun (N : ℕ) (RStar r lam gT x : ℝ) =>\n  (↑N : ℝ) * (CapitalConstrainedBankPbv.terminalMultiple RStar r gT - (1 + lam)) +\n    (1 + lam) * (RStar - r) / (1 + r) * ∑ j ∈ Finset.Ico 1 N, ((↑N : ℝ) - (↑j : ℝ)) / x ^ j"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.steadyStateMultiple",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a0 a1 cBar lBar r gT w : ℝ) => (CapitalConstrainedBankPbv.returnOnReqCapital a0 a1 cBar lBar w - gT) / (r - gT)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.tailDeficitPV",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (N : ℕ) (A₀ cBar rho r g : ℝ) (m : ℕ) =>\n  ∑ t ∈ Finset.Ico m N, (cBar * g - rho) * A₀ * (1 + g) ^ t / (1 + r) ^ (t + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.terminalMultiple",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (RStar r gT : ℝ) => (RStar - gT) / (r - gT)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.trueMultiple",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (cBar r gT c0 RStar : ℝ) => 1 + cBar / c0 * ((RStar - r) / (r - gT))"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.vGrowth",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (A₀ cBar rho r0 r lam gT g : ℝ) =>\n  CapitalConstrainedBankPbv.optValue N (cBar * A₀) A₀ cBar rho r0 r lam g gT / (cBar * A₀)"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.vMinus",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (RStar r gT g : ℝ) =>\n  1 + (RStar - r) * (1 / (1 + r) * ∑ k ∈ Finset.range N, ((1 + g) / (1 + r)) ^ k + ((1 + g) / (1 + r)) ^ N / (r - gT))"
+    },
+    {
+      "kind": "def",
+      "name": "CapitalConstrainedBankPbv.vPlus",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (RStar r lam gT g : ℝ) =>\n  1 + lam + (1 + lam) * (RStar - r) / (1 + r) * ∑ k ∈ Finset.range N, ((1 + g) / (1 + r)) ^ k +\n    (CapitalConstrainedBankPbv.terminalMultiple RStar r gT - (1 + lam)) * ((1 + g) / (1 + r)) ^ N"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CapitalConstrainedBankPbv.IsDualFeasible",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.ValidOperatingParams",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.avgShockAmplification",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.carw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.charge_off_shock_amplification",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.coreFranchiseValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.dualBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.headroomKnot",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.hoardingCap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.kStar",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.naiveMultiple",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.optValue",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.planValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.reportedRotce",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.returnOnReqCapital",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.self_funding_regime",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.shadowLadder",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.smoothPeakQ",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.steadyStateMultiple",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.tailDeficitPV",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.terminalMultiple",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.trueMultiple",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.vGrowth",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.vMinus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.vPlus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder",
+      "statement": "∀ {N : ℕ} {A₀ cBar rho r0 r lam g gT : ℝ},\n  CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n    rho / cBar < g →\n      have ks := CapitalConstrainedBankPbv.kStar N r0 r lam;\n      have V := fun (K : ℝ) => CapitalConstrainedBankPbv.optValue N K A₀ cBar rho r0 r lam g gT;\n      (∀ (K₀ : ℝ), V K₀ = CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT + (Finset.range (ks + 2)).inf' ⋯ fun (m : ℕ) => CapitalConstrainedBankPbv.bellmanPiece N A₀ cBar rho r0 r lam g m (K₀ - cBar * A₀)) ∧\n        Continuous V ∧\n          ConcaveOn ℝ Set.univ V ∧\n            (CapitalConstrainedBankPbv.shadowLadder r0 r lam 0 = 1 + lam ∧ (∀ (i j : ℕ), i < j → j ≤ ks → CapitalConstrainedBankPbv.shadowLadder r0 r lam j < CapitalConstrainedBankPbv.shadowLadder r0 r lam i) ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam ks) ∧\n              (∀ K < cBar * A₀, V K = CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT + CapitalConstrainedBankPbv.bellmanPiece N A₀ cBar rho r0 r lam g 0 (K - cBar * A₀) ∧ HasDerivAt V (1 + lam) K) ∧\n                (∀ m < ks, ∀ (K : ℝ), cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m < K → K < cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) → V K = CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT + CapitalConstrainedBankPbv.bellmanPiece N A₀ cBar rho r0 r lam g (m + 1) (K - cBar * A₀) ∧ HasDerivAt V (CapitalConstrainedBankPbv.shadowLadder r0 r lam (m + 1)) K) ∧\n                  (∀ K > cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks, V K = CapitalConstrainedBankPbv.coreFranchiseValue N A₀ cBar rho r g gT + CapitalConstrainedBankPbv.bellmanPiece N A₀ cBar rho r0 r lam g (ks + 1) (K - cBar * A₀) ∧ HasDerivAt V 1 K) ∧\n                    ∀ m ≤ ks,\n                      have knot := cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m;\n                      have sL := CapitalConstrainedBankPbv.shadowLadder r0 r lam m;\n                      have sR := if m < ks then CapitalConstrainedBankPbv.shadowLadder r0 r lam (m + 1) else 1;\n                      HasDerivWithinAt V sL (Set.Iic knot) knot ∧ HasDerivWithinAt V sR (Set.Ici knot) knot ∧ sR < sL ∧ ¬DifferentiableAt ℝ V knot",
+      "statement_sha256": "0aa306c3d11bd8053a39ab07a5e9f52085d63d393f8f81cbcab33608462c8b4b"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.charge_off_shock_amplification",
+      "statement": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ},\n  CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n    have L := CapitalConstrainedBankPbv.shockLoss N K₀ A₀ cBar rho r0 r lam g gT;\n    have J := CapitalConstrainedBankPbv.hoardingCap N A₀ cBar rho r0 r lam g;\n    have Λ := CapitalConstrainedBankPbv.avgShockAmplification N K₀ A₀ cBar rho r0 r lam g gT;\n    have c₀ := K₀ / A₀;\n    have h₀ := c₀ - cBar;\n    (ContinuousOn L (Set.Ici 0) ∧ ConvexOn ℝ (Set.Ici 0) L ∧ StrictMonoOn L (Set.Ici 0) ∧ L 0 = 0) ∧\n      ((g ≤ rho / cBar → (∀ (xi : ℝ), cBar < c₀ - xi → HasDerivAt (fun (x : ℝ) => L x / A₀) 1 xi) ∧ ∀ (xi : ℝ), c₀ - xi < cBar → HasDerivAt (fun (x : ℝ) => L x / A₀) (1 + lam) xi) ∧\n          (rho / cBar < g →\n            have ks := CapitalConstrainedBankPbv.kStar N r0 r lam;\n            (∀ (xi : ℝ), CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks / A₀ < h₀ - xi → HasDerivAt (fun (x : ℝ) => L x / A₀) 1 xi) ∧ (∀ m < ks, ∀ (xi : ℝ), CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m / A₀ < h₀ - xi → h₀ - xi < CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) / A₀ → HasDerivAt (fun (x : ℝ) => L x / A₀) (CapitalConstrainedBankPbv.shadowLadder r0 r lam (m + 1)) xi) ∧ ∀ (xi : ℝ), c₀ - xi < cBar → HasDerivAt (fun (x : ℝ) => L x / A₀) (1 + lam) xi)) ∧\n        MonotoneOn Λ (Set.Ioi 0) ∧ ∀ xi > 0, 1 ≤ Λ xi ∧ Λ xi ≤ 1 + lam ∧ (Λ xi = 1 ↔ cBar + J / A₀ ≤ c₀ - xi) ∧ (Λ xi = 1 + lam ↔ c₀ ≤ cBar) ∧ (rho / cBar < g → 1 ≤ CapitalConstrainedBankPbv.kStar N r0 r lam → 0 ≤ h₀ - xi → h₀ - xi < J / A₀ → 1 < Λ xi ∧ cBar ≤ c₀ - xi)",
+      "statement_sha256": "2b95a7068dab82df3fc7e31e21d09f887a96fd34e9de8333d76932eb6633fcbf"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink",
+      "statement": "∀ {L a0 a1 cBar lBar : ℝ},\n  0 < L →\n    0 < cBar →\n      0 < lBar →\n        0 < a0 →\n          0 < a1 →\n            have wStar := CapitalConstrainedBankPbv.carw cBar lBar;\n            have Rreq := CapitalConstrainedBankPbv.returnOnReqCapital a0 a1 cBar lBar;\n            (∀ w > 0, (a0 + a1 * w) * L / (max (cBar * w) lBar * L) = Rreq w) ∧\n              ContinuousOn Rreq (Set.Ioi 0) ∧\n                (∀ w ∈ Set.Ioc 0 wStar, Rreq w = (a0 + a1 * w) / lBar) ∧\n                  StrictMonoOn Rreq (Set.Ioc 0 wStar) ∧\n                    (∀ w ∈ Set.Ioo 0 wStar, HasDerivAt Rreq (a1 / lBar) w ∧ 0 < a1 / lBar) ∧\n                      HasDerivWithinAt Rreq (a1 / lBar) (Set.Iic wStar) wStar ∧\n                        (∀ w ≥ wStar, Rreq w = a0 / (cBar * w) + a1 / cBar) ∧\n                          StrictAntiOn Rreq (Set.Ici wStar) ∧\n                            StrictConvexOn ℝ (Set.Ici wStar) Rreq ∧\n                              (∀ w > wStar, HasDerivAt Rreq (-a0 / (cBar * w ^ 2)) w ∧ -a0 / (cBar * w ^ 2) < 0 ∧ HasDerivAt (fun (u : ℝ) => -a0 / (cBar * u ^ 2)) (2 * a0 / (cBar * w ^ 3)) w ∧ 0 < 2 * a0 / (cBar * w ^ 3)) ∧\n                                HasDerivWithinAt Rreq (-a0 / (cBar * wStar ^ 2)) (Set.Ici wStar) wStar ∧\n                                  Rreq wStar = a0 / lBar + a1 / cBar ∧\n                                    (∀ w > 0, w ≠ wStar → Rreq w < Rreq wStar) ∧\n                                      Filter.Tendsto Rreq (nhdsWithin 0 (Set.Ioi 0)) (nhds (a0 / lBar)) ∧\n                                        Filter.Tendsto Rreq Filter.atTop (nhds (a1 / cBar)) ∧\n                                          (-a0 / (cBar * wStar ^ 2) - a1 / lBar = -(a0 * cBar + a1 * lBar) / lBar ^ 2 ∧ -(a0 * cBar + a1 * lBar) / lBar ^ 2 = -Rreq wStar / wStar ∧ -Rreq wStar / wStar < 0) ∧\n                                            ∀ (r gT : ℝ),\n                                              0 < r →\n                                                -1 < gT →\n                                                  gT < min r (Rreq wStar) →\n                                                    have Ω := CapitalConstrainedBankPbv.selfFundingRiskDomain a0 a1 cBar lBar gT;\n                                                    have MT := CapitalConstrainedBankPbv.steadyStateMultiple a0 a1 cBar lBar r gT;\n                                                    wStar ∈ Ω ∧ IsOpen Ω ∧ Ω.OrdConnected ∧ (∀ w ∈ Ω, w ≠ wStar → MT w < MT wStar) ∧ HasDerivWithinAt MT (a1 / lBar / (r - gT)) (Set.Iic wStar) wStar ∧ HasDerivWithinAt MT (-a0 / (cBar * wStar ^ 2) / (r - gT)) (Set.Ici wStar) wStar ∧ -a0 / (cBar * wStar ^ 2) / (r - gT) - a1 / lBar / (r - gT) = -Rreq wStar / (wStar * (r - gT)) ∧ (Ω = Set.Ioi 0 ↔ gT ≤ min (a0 / lBar) (a1 / cBar))",
+      "statement_sha256": "ebc5427281ca18c70c9ec9e1e893546795f2b1f12b40a4ef9f2233ff3653d1ad"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "statement": "∀ {N : ℕ} {A₀ cBar rho r0 r lam gT : ℝ},\n  1 ≤ N →\n    0 < A₀ →\n      0 < cBar →\n        0 < rho →\n          0 < r →\n            0 ≤ r0 →\n              r0 < r →\n                0 < lam →\n                  -1 < gT →\n                    gT < min r (rho / cBar) →\n                      have RStar := rho / cBar;\n                      have Rc := CapitalConstrainedBankPbv.rCrit r lam gT;\n                      have v := CapitalConstrainedBankPbv.vGrowth N A₀ cBar rho r0 r lam gT;\n                      (r < Rc ∧ (CapitalConstrainedBankPbv.terminalMultiple RStar r gT < 1 + lam ↔ RStar < Rc)) ∧ (2 ≤ N → (RStar < r → StrictAntiOn v (Set.Ioi (-1)) ∧ Filter.Tendsto v Filter.atTop Filter.atBot) ∧ (RStar = r → (∀ g ∈ Set.Ioc (-1) r, v g = 1) ∧ (∀ g ≥ r, v g = 1 + lam * (1 - ((1 + g) / (1 + r)) ^ N)) ∧ StrictAntiOn v (Set.Ici r) ∧ Filter.Tendsto v Filter.atTop Filter.atBot) ∧ (r < RStar → RStar < Rc → deriv (CapitalConstrainedBankPbv.vPlus N RStar r lam gT) RStar ≤ 0 → StrictMonoOn v (Set.Ioc (-1) RStar) ∧ StrictAntiOn v (Set.Ici RStar) ∧ Filter.Tendsto v Filter.atTop Filter.atBot ∧ (∀ g > -1, g ≠ RStar → v g < v RStar) ∧ ¬DifferentiableAt ℝ v RStar) ∧ (r < RStar → RStar < Rc → 0 < deriv (CapitalConstrainedBankPbv.vPlus N RStar r lam gT) RStar → ∃! gPeak : ℝ, RStar < gPeak ∧ CapitalConstrainedBankPbv.smoothPeakQ N RStar r lam gT ((1 + gPeak) / (1 + r)) = 0 ∧ (∀ (g' : ℝ), RStar < g' → CapitalConstrainedBankPbv.smoothPeakQ N RStar r lam gT ((1 + g') / (1 + r)) = 0 → g' = gPeak) ∧ HasDerivAt v 0 gPeak ∧ StrictMonoOn v (Set.Ioc (-1) gPeak) ∧ StrictAntiOn v (Set.Ici gPeak) ∧ Filter.Tendsto v Filter.atTop Filter.atBot ∧ ∀ g > -1, g ≠ gPeak → v g < v gPeak) ∧ (Rc ≤ RStar → StrictMonoOn v (Set.Ioi (-1)) ∧ Filter.Tendsto v Filter.atTop Filter.atTop) ∧ (∃ (A₀' : ℝ) (cBar' : ℝ) (rho' : ℝ) (r0' : ℝ) (r' : ℝ) (lam' : ℝ) (gT' : ℝ), 0 < A₀' ∧ 0 < cBar' ∧ 0 < rho' ∧ 0 < r' ∧ 0 ≤ r0' ∧ r0' < r' ∧ 0 < lam' ∧ -1 < gT' ∧ gT' < min r' (rho' / cBar') ∧ rho' / cBar' < r') ∧ (∃ (A₀' : ℝ) (cBar' : ℝ) (rho' : ℝ) (r0' : ℝ) (r' : ℝ) (lam' : ℝ) (gT' : ℝ), 0 < A₀' ∧ 0 < cBar' ∧ 0 < rho' ∧ 0 < r' ∧ 0 ≤ r0' ∧ r0' < r' ∧ 0 < lam' ∧ -1 < gT' ∧ gT' < min r' (rho' / cBar') ∧ r' < rho' / cBar' ∧ rho' / cBar' < CapitalConstrainedBankPbv.rCrit r' lam' gT' ∧ deriv (CapitalConstrainedBankPbv.vPlus N (rho' / cBar') r' lam' gT') (rho' / cBar') ≤ 0) ∧ (∃ (A₀' : ℝ) (cBar' : ℝ) (rho' : ℝ) (r0' : ℝ) (r' : ℝ) (lam' : ℝ) (gT' : ℝ), 0 < A₀' ∧ 0 < cBar' ∧ 0 < rho' ∧ 0 < r' ∧ 0 ≤ r0' ∧ r0' < r' ∧ 0 < lam' ∧ -1 < gT' ∧ gT' < min r' (rho' / cBar') ∧ r' < rho' / cBar' ∧ rho' / cBar' < CapitalConstrainedBankPbv.rCrit r' lam' gT' ∧ 0 < deriv (CapitalConstrainedBankPbv.vPlus N (rho' / cBar') r' lam' gT') (rho' / cBar')) ∧ ∃ (A₀' : ℝ) (cBar' : ℝ) (rho' : ℝ) (r0' : ℝ) (r' : ℝ) (lam' : ℝ) (gT' : ℝ), 0 < A₀' ∧ 0 < cBar' ∧ 0 < rho' ∧ 0 < r' ∧ 0 ≤ r0' ∧ r0' < r' ∧ 0 < lam' ∧ -1 < gT' ∧ gT' < min r' (rho' / cBar') ∧ CapitalConstrainedBankPbv.rCrit r' lam' gT' ≤ rho' / cBar') ∧ (N = 1 → (∀ g > -1, deriv (CapitalConstrainedBankPbv.vPlus N RStar r lam gT) g = (CapitalConstrainedBankPbv.terminalMultiple RStar r gT - (1 + lam)) / (1 + r)) ∧ (r < RStar → RStar < Rc → StrictMonoOn v (Set.Ioc (-1) RStar) ∧ StrictAntiOn v (Set.Ici RStar) ∧ Filter.Tendsto v Filter.atTop Filter.atBot ∧ (∀ g > -1, g ≠ RStar → v g < v RStar) ∧ ¬DifferentiableAt ℝ v RStar) ∧ (RStar = Rc → ∀ g ≥ RStar, v g = v RStar) ∧ (Rc < RStar → StrictMonoOn v (Set.Ioi (-1))))",
+      "statement_sha256": "c53107379fc1838a5b146b40906b78a93d1d7a02f30c835e4b4b93b5de63fae8"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "statement": "∀ {N : ℕ} {A₀ cBar rho r0 r lam gT : ℝ},\n  1 ≤ N →\n    0 < A₀ →\n      0 < cBar →\n        0 < rho →\n          0 < r →\n            0 ≤ r0 →\n              r0 < r →\n                0 < lam →\n                  -1 < gT →\n                    gT < min r (rho / cBar) →\n                      have RStar := rho / cBar;\n                      have v := CapitalConstrainedBankPbv.vGrowth N A₀ cBar rho r0 r lam gT;\n                      (∀ g > -1, g ≤ RStar → v g = CapitalConstrainedBankPbv.vMinus N RStar r gT g) ∧ (∀ g > -1, RStar ≤ g → v g = CapitalConstrainedBankPbv.vPlus N RStar r lam gT g) ∧ CapitalConstrainedBankPbv.vMinus N RStar r gT RStar = CapitalConstrainedBankPbv.vPlus N RStar r lam gT RStar ∧ ContinuousOn v (Set.Ioi (-1)) ∧ ContDiffOn ℝ ⊤ v (Set.Ioo (-1) RStar) ∧ ContDiffOn ℝ ⊤ v (Set.Ioi RStar) ∧ HasDerivWithinAt v (deriv (CapitalConstrainedBankPbv.vMinus N RStar r gT) RStar) (Set.Iic RStar) RStar ∧ HasDerivWithinAt v (deriv (CapitalConstrainedBankPbv.vPlus N RStar r lam gT) RStar) (Set.Ici RStar) RStar ∧ deriv (CapitalConstrainedBankPbv.vPlus N RStar r lam gT) RStar - deriv (CapitalConstrainedBankPbv.vMinus N RStar r gT) RStar = -lam * ∑ t ∈ Finset.range N, (1 + RStar) ^ t / (1 + r) ^ (t + 1) ∧ deriv (CapitalConstrainedBankPbv.vPlus N RStar r lam gT) RStar - deriv (CapitalConstrainedBankPbv.vMinus N RStar r gT) RStar < 0",
+      "statement_sha256": "2930348c59fbd83869bf6917b0865a7e5077b098cda0ea8e7c89cbfde066b0d7"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity",
+      "statement": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ}, CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT → (∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsRawFeasiblePlan K₀ A₀ cBar rho r0 g (fun (t : Fin (N + 1)) => cBar * CapitalConstrainedBankPbv.rwa A₀ g ↑t + H t) d e ↔ CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e) ∧ (∃ (H : Fin (N + 1) → ℝ) (d : Fin (N + 1) → ℝ) (e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e) ∧ IsGreatest {v : ℝ | ∃ (H : Fin (N + 1) → ℝ) (d : Fin (N + 1) → ℝ) (e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e ∧ v = CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e} (CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT) ∧ (∀ (α : ℝ), 0 < α → CapitalConstrainedBankPbv.optValue N (α * K₀) (α * A₀) cBar rho r0 r lam g gT = α * CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT) ∧ (0 < K₀ → CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT / K₀ = CapitalConstrainedBankPbv.optValue N (K₀ / A₀) 1 cBar rho r0 r lam g gT / (K₀ / A₀))",
+      "statement_sha256": "f1ab5f1fcef33b134afda685281d4a6ccef973a8b72d782b560a758c64140435",
+      "statement_typed": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ}, CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT → (∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsRawFeasiblePlan K₀ A₀ cBar rho r0 g (fun (t : Fin (N + 1)) => cBar * CapitalConstrainedBankPbv.rwa A₀ g (↑t : ℕ) + H t) d e ↔ CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e) ∧ (∃ (H : Fin (N + 1) → ℝ) (d : Fin (N + 1) → ℝ) (e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e) ∧ IsGreatest {v : ℝ | ∃ (H : Fin (N + 1) → ℝ) (d : Fin (N + 1) → ℝ) (e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e ∧ v = CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e} (CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT) ∧ (∀ (α : ℝ), 0 < α → CapitalConstrainedBankPbv.optValue N (α * K₀) (α * A₀) cBar rho r0 r lam g gT = α * CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT) ∧ (0 < K₀ → CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT / K₀ = CapitalConstrainedBankPbv.optValue N (K₀ / A₀) 1 cBar rho r0 r lam g gT / (K₀ / A₀))"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium",
+      "statement": "(∀ (N : ℕ) (r0 r lam₁ lam₂ : ℝ), 0 ≤ r0 → r0 < r → 0 < lam₁ → lam₁ ≤ lam₂ → CapitalConstrainedBankPbv.kStar N r0 r lam₁ ≤ CapitalConstrainedBankPbv.kStar N r0 r lam₂) ∧\n  (∀ (N : ℕ) (r0₁ r0₂ r lam : ℝ), 0 < lam → 0 ≤ r0₁ → r0₁ ≤ r0₂ → r0₂ < r → CapitalConstrainedBankPbv.kStar N r0₁ r lam ≤ CapitalConstrainedBankPbv.kStar N r0₂ r lam) ∧\n    (∀ (N₁ N₂ : ℕ) (r0 r lam : ℝ), 1 ≤ N₁ → N₁ ≤ N₂ → 0 ≤ r0 → r0 < r → 0 < lam → CapitalConstrainedBankPbv.kStar N₁ r0 r lam ≤ CapitalConstrainedBankPbv.kStar N₂ r0 r lam) ∧\n      (∀ (N : ℕ) (r0 r₁ r₂ lam : ℝ), 0 < lam → 0 ≤ r0 → r0 < r₁ → r₁ ≤ r₂ → CapitalConstrainedBankPbv.kStar N r0 r₂ lam ≤ CapitalConstrainedBankPbv.kStar N r0 r₁ lam) ∧\n        (∀ (N : ℕ) (r0 r lam : ℝ), 1 ≤ N → 0 ≤ r0 → r0 < r → 0 < lam → (1 ≤ CapitalConstrainedBankPbv.kStar N r0 r lam ↔ 1 < (1 + lam) * ((1 + r0) / (1 + r))) ∧ (1 < (1 + lam) * ((1 + r0) / (1 + r)) ↔ (r - r0) / (1 + r0) < lam)) ∧\n          ∀ (N : ℕ) (A₀ cBar rho r0 r lam g gT : ℝ),\n            CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n              rho / cBar < g →\n                1 ≤ CapitalConstrainedBankPbv.kStar N r0 r lam →\n                  have ks := CapitalConstrainedBankPbv.kStar N r0 r lam;\n                  have V := fun (K : ℝ) => CapitalConstrainedBankPbv.optValue N K A₀ cBar rho r0 r lam g gT;\n                  (∀ (K : ℝ), cBar * A₀ < K → K < cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks → (∀ (m : ℕ), 1 ≤ m → m < ks → K ≠ cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m) → ∃ (s : ℝ), HasDerivAt V s K ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam ks ∧ CapitalConstrainedBankPbv.shadowLadder r0 r lam ks ≤ s) ∧\n                    (∀ (m : ℕ),\n                        1 ≤ m →\n                          m < ks →\n                            have knot := cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m;\n                            HasDerivWithinAt V (CapitalConstrainedBankPbv.shadowLadder r0 r lam m) (Set.Iic knot) knot ∧ HasDerivWithinAt V (CapitalConstrainedBankPbv.shadowLadder r0 r lam (m + 1)) (Set.Ici knot) knot ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam m ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam (m + 1)) ∧\n                      (HasDerivWithinAt V (CapitalConstrainedBankPbv.shadowLadder r0 r lam ks) (Set.Iic (cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks)) (cBar * A₀ + CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks) ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam ks) ∧ HasDerivWithinAt V (CapitalConstrainedBankPbv.shadowLadder r0 r lam 1) (Set.Ici (cBar * A₀)) (cBar * A₀) ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam 1",
+      "statement_sha256": "bd411c095a6f13a8086c7891310e244accecb13322e4b78ed65197f67db41fbc"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "statement": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ},\n  CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n    rho / cBar < g →\n      have b₀ := K₀ - cBar * A₀;\n      have ks := CapitalConstrainedBankPbv.kStar N r0 r lam;\n      (ks ≤ N ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam ks ∧ (∀ k ≤ N, 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam k ↔ k ≤ ks) ∧ ks = min N (⌈Real.log (1 + lam) / Real.log ((1 + r) / (1 + r0))⌉₊ - 1) ∧ CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g 0 = 0 ∧ StrictMono (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g)) ∧\n        (b₀ < 0 →\n            have Hstar := fun (x : Fin (N + 1)) => 0;\n            have dstar := fun (x : Fin (N + 1)) => 0;\n            have estar := fun (t : Fin (N + 1)) => if t = 0 then -b₀ else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ↑t;\n            CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g Hstar dstar estar ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT Hstar dstar estar = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ∧ ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → H = Hstar ∧ d = dstar ∧ e = estar) ∧\n          (∀ m < ks,\n              CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m ≤ b₀ →\n                b₀ < CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) →\n                  have Hstar := fun (t : Fin (N + 1)) => if ↑t ≤ m then (1 + r0) ^ ↑t * (b₀ - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ↑t) else 0;\n                  have dstar := fun (x : Fin (N + 1)) => 0;\n                  have estar := fun (t : Fin (N + 1)) => if ↑t ≤ m then 0 else if ↑t = m + 1 then (1 + r0) ^ (m + 1) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) - b₀) else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ↑t;\n                  CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g Hstar dstar estar ∧ 0 < (1 + r0) ^ (m + 1) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) - b₀) ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT Hstar dstar estar = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ∧ ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → H = Hstar ∧ d = dstar ∧ e = estar) ∧\n            (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks ≤ b₀ →\n              have Hcap := fun (t : Fin (N + 1)) => if ↑t ≤ ks then (1 + r0) ^ ↑t * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ↑t) else 0;\n              have dcap := fun (t : Fin (N + 1)) => if t = 0 then b₀ - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks else 0;\n              have ecap := fun (t : Fin (N + 1)) => if ↑t ≤ ks then 0 else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ↑t;\n              CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g Hcap dcap ecap ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT Hcap dcap ecap = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ∧ (b₀ = CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks ∨ ks = N ∨ CapitalConstrainedBankPbv.shadowLadder r0 r lam (ks + 1) < 1 → ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → H = Hcap ∧ d = dcap ∧ e = ecap) ∧ (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks < b₀ ∧ ks < N ∧ CapitalConstrainedBankPbv.shadowLadder r0 r lam (ks + 1) = 1 → CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks < min b₀ (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (ks + 1)) ∧ ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ↔ ∃ (H₀ : ℝ), CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks ≤ H₀ ∧ H₀ ≤ min b₀ (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (ks + 1)) ∧ (H = fun (t : Fin (N + 1)) => if ↑t ≤ ks then (1 + r0) ^ ↑t * (H₀ - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ↑t) else 0) ∧ (d = fun (t : Fin (N + 1)) => if t = 0 then b₀ - H₀ else 0) ∧ e = fun (t : Fin (N + 1)) => if ↑t ≤ ks then 0 else if ↑t = ks + 1 then (1 + r0) ^ (ks + 1) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (ks + 1) - H₀) else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ↑t))",
+      "statement_sha256": "8d10ea7e0d73cf11d7802424ff281e37884d46d0002cec36bc62553d9d8616ac",
+      "statement_typed": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ},\n  CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n    rho / cBar < g →\n      have b₀ := K₀ - cBar * A₀;\n      have ks := CapitalConstrainedBankPbv.kStar N r0 r lam;\n      (ks ≤ N ∧ 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam ks ∧ (∀ k ≤ N, 1 < CapitalConstrainedBankPbv.shadowLadder r0 r lam k ↔ k ≤ ks) ∧ ks = min N (⌈Real.log (1 + lam) / Real.log ((1 + r) / (1 + r0))⌉₊ - 1) ∧ CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g 0 = 0 ∧ StrictMono (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g)) ∧\n        (b₀ < 0 →\n            have Hstar := fun (x : Fin (N + 1)) => 0;\n            have dstar := fun (x : Fin (N + 1)) => 0;\n            have estar := fun (t : Fin (N + 1)) => if t = 0 then -b₀ else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t : ℕ);\n            CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g Hstar dstar estar ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT Hstar dstar estar = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ∧ ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → H = Hstar ∧ d = dstar ∧ e = estar) ∧\n          (∀ m < ks,\n              CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g m ≤ b₀ →\n                b₀ < CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) →\n                  have Hstar := fun (t : Fin (N + 1)) => if (↑t : ℕ) ≤ m then (1 + r0) ^ (↑t : ℕ) * (b₀ - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (↑t : ℕ)) else 0;\n                  have dstar := fun (x : Fin (N + 1)) => 0;\n                  have estar := fun (t : Fin (N + 1)) => if (↑t : ℕ) ≤ m then 0 else if (↑t : ℕ) = m + 1 then (1 + r0) ^ (m + 1) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) - b₀) else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t : ℕ);\n                  CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g Hstar dstar estar ∧ 0 < (1 + r0) ^ (m + 1) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (m + 1) - b₀) ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT Hstar dstar estar = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ∧ ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → H = Hstar ∧ d = dstar ∧ e = estar) ∧\n            (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks ≤ b₀ →\n              have Hcap := fun (t : Fin (N + 1)) => if (↑t : ℕ) ≤ ks then (1 + r0) ^ (↑t : ℕ) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (↑t : ℕ)) else 0;\n              have dcap := fun (t : Fin (N + 1)) => if t = 0 then b₀ - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks else 0;\n              have ecap := fun (t : Fin (N + 1)) => if (↑t : ℕ) ≤ ks then 0 else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t : ℕ);\n              CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g Hcap dcap ecap ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT Hcap dcap ecap = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ∧ (b₀ = CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks ∨ ks = N ∨ CapitalConstrainedBankPbv.shadowLadder r0 r lam (ks + 1) < 1 → ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → H = Hcap ∧ d = dcap ∧ e = ecap) ∧ (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks < b₀ ∧ ks < N ∧ CapitalConstrainedBankPbv.shadowLadder r0 r lam (ks + 1) = 1 → CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks < min b₀ (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (ks + 1)) ∧ ∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ↔ ∃ (H₀ : ℝ), CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g ks ≤ H₀ ∧ H₀ ≤ min b₀ (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (ks + 1)) ∧ (H = fun (t : Fin (N + 1)) => if (↑t : ℕ) ≤ ks then (1 + r0) ^ (↑t : ℕ) * (H₀ - CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (↑t : ℕ)) else 0) ∧ (d = fun (t : Fin (N + 1)) => if t = 0 then b₀ - H₀ else 0) ∧ e = fun (t : Fin (N + 1)) => if (↑t : ℕ) ≤ ks then 0 else if (↑t : ℕ) = ks + 1 then (1 + r0) ^ (ks + 1) * (CapitalConstrainedBankPbv.headroomKnot A₀ cBar rho r0 g (ks + 1) - H₀) else -CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t : ℕ)))"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity",
+      "statement": "∀ {N : ℕ} {A₀ cBar rho r0 r lam gT : ℝ},\n  2 ≤ N →\n    0 < A₀ →\n      0 < cBar →\n        0 < rho →\n          0 < r →\n            0 ≤ r0 →\n              r0 < r →\n                0 < lam →\n                  -1 < gT →\n                    gT < min r (rho / cBar) →\n                      r < rho / cBar →\n                        rho / cBar < CapitalConstrainedBankPbv.rCrit r lam gT →\n                          have RStar := rho / cBar;\n                          have v := CapitalConstrainedBankPbv.vGrowth N A₀ cBar rho r0 r lam gT;\n                          have vMinMinus := (1 + RStar) / (1 + r);\n                          ∃ (gPeak : ℝ), RStar ≤ gPeak ∧ Filter.Tendsto v (nhdsWithin (-1) (Set.Ioi (-1))) (nhds vMinMinus) ∧ 1 < vMinMinus ∧ vMinMinus < v gPeak ∧ (∀ (P : ℝ), (v gPeak < P → {g : ℝ | -1 < g ∧ v g = P} = ∅) ∧ (P = v gPeak → {g : ℝ | -1 < g ∧ v g = P} = {gPeak}) ∧ (vMinMinus < P → P < v gPeak → ∃ (g₁ : ℝ) (g₂ : ℝ), -1 < g₁ ∧ g₁ < gPeak ∧ gPeak < g₂ ∧ {g : ℝ | -1 < g ∧ v g = P} = {g₁, g₂}) ∧ (P ≤ vMinMinus → ∃ (g₂ : ℝ), gPeak < g₂ ∧ {g : ℝ | -1 < g ∧ v g = P} = {g₂})) ∧ (gPeak = RStar → ∀ (P : ℝ), vMinMinus < P → P < v RStar → ∃ (g₁ : ℝ) (g₂ : ℝ), -1 < g₁ ∧ g₁ < RStar ∧ RStar < g₂ ∧ {g : ℝ | -1 < g ∧ v g = P} = {g₁, g₂}) ∧ (RStar < gPeak → (∀ (P : ℝ), vMinMinus < P → P ≤ v RStar → ∃ (g₁ : ℝ) (g₂ : ℝ), -1 < g₁ ∧ g₁ ≤ RStar ∧ gPeak < g₂ ∧ {g : ℝ | -1 < g ∧ v g = P} = {g₁, g₂}) ∧ ∀ (P : ℝ), v RStar < P → P < v gPeak → ∃ (g₁ : ℝ) (g₂ : ℝ), RStar < g₁ ∧ g₁ < gPeak ∧ gPeak < g₂ ∧ {g : ℝ | -1 < g ∧ v g = P} = {g₁, g₂}) ∧ vMinMinus < v 0 ∧ v 0 < v gPeak ∧ ∀ (P : ℝ), v 0 ≤ P → P < v gPeak → ∃ (g₁ : ℝ) (g₂ : ℝ), 0 ≤ g₁ ∧ g₁ < gPeak ∧ gPeak < g₂ ∧ {g : ℝ | 0 ≤ g ∧ v g = P} = {g₁, g₂}",
+      "statement_sha256": "6a6049e6cf60a9b77624b90332e45f048cab483d6f3e6db9a42f053db2d35c55"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone",
+      "statement": "∀ {N : ℕ} {A₀ cBar r0 r lam gT : ℝ},\n  1 ≤ N →\n    0 < A₀ →\n      0 < cBar →\n        0 < r →\n          0 ≤ r0 →\n            r0 < r →\n              0 < lam →\n                -1 < gT →\n                  gT < r →\n                    (∀ (c0 RStar : ℝ), cBar ≤ c0 → max 0 gT < RStar → CapitalConstrainedBankPbv.optValue N (c0 * A₀) A₀ cBar (cBar * RStar) r0 r lam gT gT / (c0 * A₀) = CapitalConstrainedBankPbv.trueMultiple cBar r gT c0 RStar ∧ CapitalConstrainedBankPbv.trueMultiple cBar r gT c0 RStar - CapitalConstrainedBankPbv.naiveMultiple cBar r0 r gT c0 RStar = (c0 - cBar) / c0 * ((r - r0) / (r - gT)) ∧ (CapitalConstrainedBankPbv.naiveMultiple cBar r0 r gT c0 RStar < CapitalConstrainedBankPbv.trueMultiple cBar r gT c0 RStar ↔ cBar < c0) ∧ (CapitalConstrainedBankPbv.trueMultiple cBar r gT c0 RStar = CapitalConstrainedBankPbv.naiveMultiple cBar r0 r gT c0 RStar ↔ c0 = cBar)) ∧\n                      ∀ (cA cB RA RB : ℝ),\n                        cBar ≤ cA →\n                          cBar ≤ cB →\n                            max 0 gT < RA →\n                              max 0 gT < RB →\n                                have θ := cB / cA;\n                                have L := r + θ * (RA - r);\n                                have UB := r0 + θ * (RA - r0);\n                                (CapitalConstrainedBankPbv.reportedRotce cBar r0 cB RB < CapitalConstrainedBankPbv.reportedRotce cBar r0 cA RA ↔ CapitalConstrainedBankPbv.naiveMultiple cBar r0 r gT cB RB < CapitalConstrainedBankPbv.naiveMultiple cBar r0 r gT cA RA) ∧ (CapitalConstrainedBankPbv.trueMultiple cBar r gT cA RA < CapitalConstrainedBankPbv.trueMultiple cBar r gT cB RB ∧ CapitalConstrainedBankPbv.reportedRotce cBar r0 cB RB < CapitalConstrainedBankPbv.reportedRotce cBar r0 cA RA ↔ cA < cB ∧ max (max 0 gT) L < RB ∧ RB < UB) ∧ (cB ≤ cA → UB ≤ L) ∧ (cA < cB → 0 < (θ - 1) * (r - r0) ∧ ((∃ (RB' : ℝ), max (max 0 gT) L < RB' ∧ RB' < UB) ↔ max 0 gT < UB) ∧ (r0 ≤ RA → max 0 gT < UB) ∧ (UB - max (max 0 gT) L = (θ - 1) * (r - r0) ↔ max 0 gT ≤ L) ∧ (r ≤ RA → max 0 gT ≤ L))",
+      "statement_sha256": "daed7739708f03e5f819a9fb5d8b2fe03e62c30f3dfb58fe35a3a19f1c8003e9"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.self_funding_regime",
+      "statement": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ},\n  CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n    g ≤ rho / cBar →\n      (have dStar := fun (t : Fin (N + 1)) => if t = 0 then max 0 (K₀ - cBar * A₀) else CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ↑t;\n        have eStar := fun (t : Fin (N + 1)) => if t = 0 then max 0 (-(K₀ - cBar * A₀)) else 0;\n        CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g (fun (x : Fin (N + 1)) => 0) dStar eStar ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT (fun (x : Fin (N + 1)) => 0) dStar eStar = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT) ∧\n        (∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → (CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ↔ (∀ (t : Fin N), H t.castSucc = 0) ∧ d 0 = max 0 (K₀ - cBar * A₀) ∧ e 0 = max 0 (-(K₀ - cBar * A₀)) ∧ (∀ (t : Fin N), e t.succ = 0) ∧ (∀ (t : Fin N), ↑t + 1 < N → d t.succ = CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t + 1)) ∧ d (Fin.last N) + H (Fin.last N) = CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g N) ∧ (CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → g = rho / cBar → d (Fin.last N) = 0 ∧ H (Fin.last N) = 0)) ∧ (CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT = cBar * A₀ * CapitalConstrainedBankPbv.vMinus N (rho / cBar) r gT g + if 0 ≤ K₀ - cBar * A₀ then K₀ - cBar * A₀ else (1 + lam) * (K₀ - cBar * A₀)) ∧ CapitalConstrainedBankPbv.vMinus N (rho / cBar) r gT g = (rho / cBar - g) * ∑ t : Fin N, (1 + g) ^ ↑t / (1 + r) ^ (↑t + 1) + CapitalConstrainedBankPbv.terminalMultiple (rho / cBar) r gT * ((1 + g) / (1 + r)) ^ N ∧ (∀ K < cBar * A₀, HasDerivAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) (1 + lam) K) ∧ (∀ K > cBar * A₀, HasDerivAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) 1 K) ∧ HasDerivWithinAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) (1 + lam) (Set.Iic (cBar * A₀)) (cBar * A₀) ∧ HasDerivWithinAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) 1 (Set.Ici (cBar * A₀)) (cBar * A₀)",
+      "statement_sha256": "a830b6cee4ef4e5626a194c2329bda350abcf290e0d8d862f9b8bf23d3f7f4b6",
+      "statement_typed": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ},\n  CapitalConstrainedBankPbv.ValidOperatingParams N A₀ cBar rho r0 r lam g gT →\n    g ≤ rho / cBar →\n      (have dStar := fun (t : Fin (N + 1)) => if t = 0 then max 0 (K₀ - cBar * A₀) else CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g (↑t : ℕ);\n        have eStar := fun (t : Fin (N + 1)) => if t = 0 then max 0 (-(K₀ - cBar * A₀)) else 0;\n        CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g (fun (x : Fin (N + 1)) => 0) dStar eStar ∧ CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT (fun (x : Fin (N + 1)) => 0) dStar eStar = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT) ∧\n        (∀ (H d e : Fin (N + 1) → ℝ), CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → (CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT ↔ (∀ (t : Fin N), H t.castSucc = 0) ∧ d 0 = max 0 (K₀ - cBar * A₀) ∧ e 0 = max 0 (-(K₀ - cBar * A₀)) ∧ (∀ (t : Fin N), e t.succ = 0) ∧ (∀ (t : Fin N), (↑t : ℕ) + 1 < N → d t.succ = CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g ((↑t : ℕ) + 1)) ∧ d (Fin.last N) + H (Fin.last N) = CapitalConstrainedBankPbv.headroomSurplus K₀ A₀ cBar rho g N) ∧ (CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT → g = rho / cBar → d (Fin.last N) = 0 ∧ H (Fin.last N) = 0)) ∧ (CapitalConstrainedBankPbv.optValue N K₀ A₀ cBar rho r0 r lam g gT = cBar * A₀ * CapitalConstrainedBankPbv.vMinus N (rho / cBar) r gT g + if 0 ≤ K₀ - cBar * A₀ then K₀ - cBar * A₀ else (1 + lam) * (K₀ - cBar * A₀)) ∧ CapitalConstrainedBankPbv.vMinus N (rho / cBar) r gT g = (rho / cBar - g) * ∑ t : Fin N, (1 + g) ^ (↑t : ℕ) / (1 + r) ^ ((↑t : ℕ) + 1) + CapitalConstrainedBankPbv.terminalMultiple (rho / cBar) r gT * ((1 + g) / (1 + r)) ^ N ∧ (∀ K < cBar * A₀, HasDerivAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) (1 + lam) K) ∧ (∀ K > cBar * A₀, HasDerivAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) 1 K) ∧ HasDerivWithinAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) (1 + lam) (Set.Iic (cBar * A₀)) (cBar * A₀) ∧ HasDerivWithinAt (fun (K' : ℝ) => CapitalConstrainedBankPbv.optValue N K' A₀ cBar rho r0 r lam g gT) 1 (Set.Ici (cBar * A₀)) (cBar * A₀)"
+    },
+    {
+      "name": "CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness",
+      "statement": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ}, -1 < r → ∀ {H d e q : Fin (N + 1) → ℝ}, CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.dualBound K₀ A₀ cBar rho r g gT q - CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = ∑ t : Fin N, H t.castSucc / (1 + r) ^ ↑t * (q t.castSucc - (1 + r0) / (1 + r) * q t.succ) + H (Fin.last N) / (1 + r) ^ N * (q (Fin.last N) - 1) + ∑ t : Fin (N + 1), d t / (1 + r) ^ ↑t * (q t - 1) + ∑ t : Fin (N + 1), e t / (1 + r) ^ ↑t * (1 + lam - q t) ∧ (CapitalConstrainedBankPbv.IsDualFeasible r0 r lam q → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e ≤ CapitalConstrainedBankPbv.dualBound K₀ A₀ cBar rho r g gT q ∧ (CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.dualBound K₀ A₀ cBar rho r g gT q ↔ (∀ (t : Fin N), H t.castSucc / (1 + r) ^ ↑t * (q t.castSucc - (1 + r0) / (1 + r) * q t.succ) = 0) ∧ H (Fin.last N) / (1 + r) ^ N * (q (Fin.last N) - 1) = 0 ∧ (∀ (t : Fin (N + 1)), d t / (1 + r) ^ ↑t * (q t - 1) = 0) ∧ ∀ (t : Fin (N + 1)), e t / (1 + r) ^ ↑t * (1 + lam - q t) = 0))",
+      "statement_sha256": "fc5492cd6b2a41a45c9b60e703ed06fab1de24948d0e55ccc3109ba4da161e92",
+      "statement_typed": "∀ {N : ℕ} {K₀ A₀ cBar rho r0 r lam g gT : ℝ}, -1 < r → ∀ {H d e q : Fin (N + 1) → ℝ}, CapitalConstrainedBankPbv.IsFeasiblePlan K₀ A₀ cBar rho r0 g H d e → CapitalConstrainedBankPbv.dualBound K₀ A₀ cBar rho r g gT q - CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = ∑ t : Fin N, H t.castSucc / (1 + r) ^ (↑t : ℕ) * (q t.castSucc - (1 + r0) / (1 + r) * q t.succ) + H (Fin.last N) / (1 + r) ^ N * (q (Fin.last N) - 1) + ∑ t : Fin (N + 1), d t / (1 + r) ^ (↑t : ℕ) * (q t - 1) + ∑ t : Fin (N + 1), e t / (1 + r) ^ (↑t : ℕ) * (1 + lam - q t) ∧ (CapitalConstrainedBankPbv.IsDualFeasible r0 r lam q → CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e ≤ CapitalConstrainedBankPbv.dualBound K₀ A₀ cBar rho r g gT q ∧ (CapitalConstrainedBankPbv.planValue A₀ cBar rho r lam g gT H d e = CapitalConstrainedBankPbv.dualBound K₀ A₀ cBar rho r g gT q ↔ (∀ (t : Fin N), H t.castSucc / (1 + r) ^ (↑t : ℕ) * (q t.castSucc - (1 + r0) / (1 + r) * q t.succ) = 0) ∧ H (Fin.last N) / (1 + r) ^ N * (q (Fin.last N) - 1) = 0 ∧ (∀ (t : Fin (N + 1)), d t / (1 + r) ^ (↑t : ℕ) * (q t - 1) = 0) ∧ ∀ (t : Fin (N + 1)), e t / (1 + r) ^ (↑t : ℕ) * (1 + lam - q t) = 0))"
+    }
+  ]
+}

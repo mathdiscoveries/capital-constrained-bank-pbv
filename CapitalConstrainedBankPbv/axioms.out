@@ -1,0 +1,85 @@
+'CapitalConstrainedBankPbv.bellmanPiece_eq_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.bellmanPiece_eq_cap_at_kStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.charge_off_shock_amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.contDiff_vMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.contDiff_vPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.coreFranchiseValue_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.exists_feasible_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.exists_knot_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.growth_kink_slope_discontinuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hasDerivAt_vMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hasDerivAt_vPlus_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.headroomKnot_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.headroomKnot_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.headroomKnot_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.headroomKnot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.headroomSurplus_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.hoardingDual_bound_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hoardingDual_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hoarding_capped_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hoarding_deficit_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.hoarding_horizon_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.hoarding_partial_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.isFeasiblePlan_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.isGreatest_optValue_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.kStar_eq_min_ceil_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.kStar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.mem_kStar_filter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.not_differentiableAt_of_left_right_deriv_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.one_lt_shadowLadder_iff_le_kStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.one_lt_shadowLadder_kStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.optValue_eq_bellman_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.optValue_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.optValue_pos_homog_of_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.planValue_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.raw_feasible_iff_headroom_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CapitalConstrainedBankPbv.rwa_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.rwa_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.rwa_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.rwa_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.selfFundingDual_bound_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.selfFundingDual_carry_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.selfFundingDual_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.selfFundingPlan_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.selfFundingPlan_value_eq_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.selfFunding_optValue_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.self_funding_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.shadowLadder_kStar_succ_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.shadowLadder_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.shadowLadder_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.shadowLadder_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.shadowLadder_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.tailDeficitPV_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.tailDeficitPV_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.vGrowth_eq_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.vMinus_at_gT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.vMinus_eq_surplus_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.vPlus_sub_vMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

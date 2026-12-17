@@ -1,0 +1,788 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "CapitalConstrainedBankPbv.lean",
+      "source_sha256": "45323e46f215f1b4ee5cc027176992c80aaca6dabbffad4f02eb77da1a959720",
+      "source_lines": 22,
+      "reader_sha256": "45323e46f215f1b4ee5cc027176992c80aaca6dabbffad4f02eb77da1a959720",
+      "reader_lines": 22,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "ef0e4e58df562b468ec0240129e676e60579d69f261c8b1c32ebec318d36810c",
+      "dossier_code_sha256": "90e454f465ff51092b1af260989b510a25c5a3347ef3637093a1d84594216581",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/BellmanAndMonotonicity.lean",
+      "source_sha256": "4716bc1e00be492892d1c4e68925ee498483c2e73f568cc820acd8b08d8988f9",
+      "source_lines": 584,
+      "reader_sha256": "4716bc1e00be492892d1c4e68925ee498483c2e73f568cc820acd8b08d8988f9",
+      "reader_lines": 584,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "af03fa14a4d1e78bd2ae818950fc508fd5c911faf4f971c2d1a9886dc7cf2759",
+      "dossier_code_sha256": "70c683eec8de6611a9526aeed54edde6e0d76690fc15b5c7ae93755f3c638199",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "mod_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/Defs.lean",
+      "source_sha256": "73b593edc31def60ae7311902968046509fadc546537726fce64ed7702810265",
+      "source_lines": 196,
+      "reader_sha256": "73b593edc31def60ae7311902968046509fadc546537726fce64ed7702810265",
+      "reader_lines": 196,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "9ee24d8e5d21f783c12a3c4bd0db42661a85be00750f68b0881373dfb873bee5",
+      "dossier_code_sha256": "de68ef97683238373d6fcb1d9ae10e7eeeb9bd71f57ad9b0c0938c60e750d535",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/Duality.lean",
+      "source_sha256": "60ba41a72f741b203c64f516ce3a345360be854811efd85381a660d8af46d35c",
+      "source_lines": 410,
+      "reader_sha256": "60ba41a72f741b203c64f516ce3a345360be854811efd85381a660d8af46d35c",
+      "reader_lines": 410,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5f0e6fb8002df237cf6bab2fcbe61ea984c3f76b5f5d02dad4831a2107ad4a74",
+      "dossier_code_sha256": "e571261f5559775ebe04fb67f7084970076f5504a136e0d06cfaac78e8cc622f",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/HeadroomAndHoarding.lean",
+      "source_sha256": "356b5cfee864269917f831d1c283c13762d17e3138f07619c6f3db948e68f34e",
+      "source_lines": 207,
+      "reader_sha256": "356b5cfee864269917f831d1c283c13762d17e3138f07619c6f3db948e68f34e",
+      "reader_lines": 207,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fdc4df5932493e206220f31bfb1be3611911287f4d760fcfe6c86901e8d45b8d",
+      "dossier_code_sha256": "4365e9e04d0b8397423fe1d3d20a0e6a80b7ea2ca9f11e654645fdf711af6430",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/Hoarding.lean",
+      "source_sha256": "e95b2944f7a538e92f01cb991dadbf47c2c74d5b25d53d56c0dd154236217536",
+      "source_lines": 1470,
+      "reader_sha256": "e95b2944f7a538e92f01cb991dadbf47c2c74d5b25d53d56c0dd154236217536",
+      "reader_lines": 1470,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "96a9b383107fdea524a98f0856136c08ed13dbb6f4a6781ae66b84d3b2533e81",
+      "dossier_code_sha256": "59261eccd33352da1f16fbdf06fbb8d64e32c66c90783b8825b311bab0c0c73a",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "mod_doc"
+        ],
+        [
+          156,
+          false,
+          "mod_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          396,
+          false,
+          "mod_doc"
+        ],
+        [
+          424,
+          false,
+          "mod_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ],
+        [
+          562,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ],
+        [
+          1373,
+          false,
+          "mod_doc"
+        ],
+        [
+          1373,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/SelfFunding.lean",
+      "source_sha256": "92c8be4ec160756ae59ac7638acb7de04e382ae92c0d64dfd850a36cc944f06c",
+      "source_lines": 528,
+      "reader_sha256": "92c8be4ec160756ae59ac7638acb7de04e382ae92c0d64dfd850a36cc944f06c",
+      "reader_lines": 528,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "71f015218e2da330e134aae1cf0725482e76d948f89da4173316ae7855be60ac",
+      "dossier_code_sha256": "992cff27fe1215ff360497f29a73cf03f834ed8dc1edabb90c6a30fa58de578f",
+      "dossier_doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/ValuationApplications.lean",
+      "source_sha256": "9aa9feade1aef5b81f94c32974f644b34eb79f1c52ed45d3ca98b2a6d3a29f23",
+      "source_lines": 1123,
+      "reader_sha256": "9aa9feade1aef5b81f94c32974f644b34eb79f1c52ed45d3ca98b2a6d3a29f23",
+      "reader_lines": 1123,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "07982ce785483eec500d71f10fb5ada777aac2e204373b7f65dbe4811b6c10dc",
+      "dossier_code_sha256": "a213e49c8cfa699c71b660fef7c262050047666b00eba6142fbd3557199ae713",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          503,
+          false,
+          "mod_doc"
+        ],
+        [
+          814,
+          false,
+          "mod_doc"
+        ],
+        [
+          814,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/Verify.lean",
+      "source_sha256": "88f8c3ee6bc51ecbdc42dd4332787b4566cb75fd0858e7b4de11a8ce95b12edf",
+      "source_lines": 81,
+      "reader_sha256": "88f8c3ee6bc51ecbdc42dd4332787b4566cb75fd0858e7b4de11a8ce95b12edf",
+      "reader_lines": 81,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e874ae7ee8d011abd1b8ed9d1cd70956630ef771e9ec8aaaf0908f2d8fdb6a30",
+      "dossier_code_sha256": "90b9ba5d92badd95334b14b4de3d8fa24a66661edd658fbe12b5e66728057891",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/fidelity.json",
+      "source_sha256": "5bba6f0129b2ba5531e496db081aa77d0e19dfa3789e73042bbeba18de4faf96",
+      "source_lines": 2123,
+      "reader_sha256": "c64d51feb576bf5255daf3d7911a1b7b3bf7ad5ecea89c87fa25611054d895f5",
+      "reader_lines": 1464,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "CapitalConstrainedBankPbv/receipt.json",
+      "source_sha256": "82f96403ed838dfea18b9f5510d2576b42b620119857c29a27febddf79d92b3a",
+      "source_lines": 3766,
+      "reader_sha256": "08217786f17b31d81f9b6a6a1363ca5c6132448867be2fcc3200e235a943a335",
+      "reader_lines": 3369,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "52778daef3afe6404c8a7020929de7bdcdfffab9e5b7a3455ff63df841fd7575",
+      "source_lines": 664,
+      "reader_sha256": "52778daef3afe6404c8a7020929de7bdcdfffab9e5b7a3455ff63df841fd7575",
+      "reader_lines": 664,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "61634942650fbb224123601cbde82f52d8667cc12dd62c67073b1f191aa34519",
+      "dossier_code_sha256": "caf66ca30229e248dd1933ba8e167c257335e46f858ebc3a0d7f2403855d8928",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "mod_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          418,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "7d90d152db5a6b73e00acafebadbf150f2b90dad85235cdc255a41159de76716",
+      "source_lines": 68,
+      "reader_sha256": "dc21ef0bea366c99e053acb9aec40eb732b81d61821f9a237c3a155fc4508965",
+      "reader_lines": 70,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "1b43d776fd6836195ad5300f9edc441cadaf056f7f1f2e861885824012fce847",
+      "source_lines": 301,
+      "reader_sha256": "967a0e0dfe96e6f679f6d06d03b390c1ec9db6c5ac128d975bffb2264c38e03d",
+      "reader_lines": 301,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

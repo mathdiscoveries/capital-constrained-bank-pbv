@@ -1,0 +1,81 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import CapitalConstrainedBankPbv
+
+/-!
+# Axiom Verification (`CapitalConstrainedBankPbv.Verify`)
+
+Audits every public theorem and lemma in the import closure of `CapitalConstrainedBankPbv`
+(including all 12 results compared in `comparator.json`) via `#print axioms`.
+-/
+
+#print axioms CapitalConstrainedBankPbv.bellmanPiece_eq_adjacent
+#print axioms CapitalConstrainedBankPbv.bellmanPiece_eq_cap_at_kStar
+#print axioms CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder
+#print axioms CapitalConstrainedBankPbv.charge_off_shock_amplification
+#print axioms CapitalConstrainedBankPbv.contDiff_vMinus
+#print axioms CapitalConstrainedBankPbv.contDiff_vPlus
+#print axioms CapitalConstrainedBankPbv.coreFranchiseValue_scale
+#print axioms CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink
+#print axioms CapitalConstrainedBankPbv.exists_feasible_plan
+#print axioms CapitalConstrainedBankPbv.exists_knot_interval
+#print axioms CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram
+#print axioms CapitalConstrainedBankPbv.growth_kink_slope_discontinuity
+#print axioms CapitalConstrainedBankPbv.hasDerivAt_vMinus
+#print axioms CapitalConstrainedBankPbv.hasDerivAt_vPlus_Q
+#print axioms CapitalConstrainedBankPbv.headroomKnot_nonneg
+#print axioms CapitalConstrainedBankPbv.headroomKnot_strictMono
+#print axioms CapitalConstrainedBankPbv.headroomKnot_succ
+#print axioms CapitalConstrainedBankPbv.headroomKnot_zero
+#print axioms CapitalConstrainedBankPbv.headroomSurplus_scale
+#print axioms CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity
+#print axioms CapitalConstrainedBankPbv.hoardingDual_bound_eq
+#print axioms CapitalConstrainedBankPbv.hoardingDual_feasible
+#print axioms CapitalConstrainedBankPbv.hoarding_capped_case
+#print axioms CapitalConstrainedBankPbv.hoarding_deficit_case
+#print axioms CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium
+#print axioms CapitalConstrainedBankPbv.hoarding_horizon_phase_transition
+#print axioms CapitalConstrainedBankPbv.hoarding_partial_case
+#print axioms CapitalConstrainedBankPbv.isFeasiblePlan_scale
+#print axioms CapitalConstrainedBankPbv.isGreatest_optValue_of_dual
+#print axioms CapitalConstrainedBankPbv.kStar_eq_min_ceil_log
+#print axioms CapitalConstrainedBankPbv.kStar_le
+#print axioms CapitalConstrainedBankPbv.mem_kStar_filter_zero
+#print axioms CapitalConstrainedBankPbv.not_differentiableAt_of_left_right_deriv_ne
+#print axioms CapitalConstrainedBankPbv.one_lt_shadowLadder_iff_le_kStar
+#print axioms CapitalConstrainedBankPbv.one_lt_shadowLadder_kStar
+#print axioms CapitalConstrainedBankPbv.optValue_eq_bellman_envelope
+#print axioms CapitalConstrainedBankPbv.optValue_isGreatest
+#print axioms CapitalConstrainedBankPbv.optValue_pos_homog_of_isGreatest
+#print axioms CapitalConstrainedBankPbv.planValue_scale
+#print axioms CapitalConstrainedBankPbv.raw_feasible_iff_headroom_feasible
+#print axioms CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity
+#print axioms CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone
+#print axioms CapitalConstrainedBankPbv.rwa_pos
+#print axioms CapitalConstrainedBankPbv.rwa_scale
+#print axioms CapitalConstrainedBankPbv.rwa_succ
+#print axioms CapitalConstrainedBankPbv.rwa_zero
+#print axioms CapitalConstrainedBankPbv.selfFundingDual_bound_eq
+#print axioms CapitalConstrainedBankPbv.selfFundingDual_carry_strict
+#print axioms CapitalConstrainedBankPbv.selfFundingDual_feasible
+#print axioms CapitalConstrainedBankPbv.selfFundingPlan_feasible
+#print axioms CapitalConstrainedBankPbv.selfFundingPlan_value_eq_dual
+#print axioms CapitalConstrainedBankPbv.selfFunding_optValue_isGreatest
+#print axioms CapitalConstrainedBankPbv.self_funding_regime
+#print axioms CapitalConstrainedBankPbv.shadowLadder_kStar_succ_le_one
+#print axioms CapitalConstrainedBankPbv.shadowLadder_pos
+#print axioms CapitalConstrainedBankPbv.shadowLadder_strictAnti
+#print axioms CapitalConstrainedBankPbv.shadowLadder_succ
+#print axioms CapitalConstrainedBankPbv.shadowLadder_zero
+#print axioms CapitalConstrainedBankPbv.tailDeficitPV_of_ge
+#print axioms CapitalConstrainedBankPbv.tailDeficitPV_succ
+#print axioms CapitalConstrainedBankPbv.vGrowth_eq_branches
+#print axioms CapitalConstrainedBankPbv.vMinus_at_gT
+#print axioms CapitalConstrainedBankPbv.vMinus_eq_surplus_sum
+#print axioms CapitalConstrainedBankPbv.vPlus_sub_vMinus
+#print axioms CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness

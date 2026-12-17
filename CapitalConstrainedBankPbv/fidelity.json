@@ -1,0 +1,1464 @@
+{
+  "schema_version": 2,
+  "target": "CapitalConstrainedBankPbv",
+  "sources_sha256": "1c157e2be13865da44ce04ac22049f9f8ebbfc5e8f0afbde2fdcdbafc4f4672e",
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "econ-finance",
+  "scope": {
+    "axiom_reports": 65,
+    "specification_definitions": 0,
+    "compared_theorems": 12,
+    "supporting": 53,
+    "note": "6 main theorems, 4 propositions, 2 corollaries (12 compared results) and 53 supporting lemmas"
+  },
+  "domain_model_checks": [
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "The horizon is integral with $N\\ge1$. The guards are $A_0,\\underline{c},\\rho,r,\\lambda>0$, $0\\le r_0<r$, $g>-1$ and $-1<g_T<\\min(r,\\rho/\\underline{c})$. Opening equity can be any real amount.",
+      "decl": "CapitalConstrainedBankPbv.ValidOperatingParams",
+      "canonical_reference": "Section 2, standing domain, and Proposition 1. The abstract lists the operating assumptions.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$A_t=A_0(1+g)^t$ compounds the same growth rate at every forecast date. This is an assumed path for risk-weighted assets. Neither the capital policy nor the equity shock changes it.",
+      "decl": "CapitalConstrainedBankPbv.rwa",
+      "canonical_reference": "Section 2, exogenous asset path and raw capital recurrence. See also Corollary 12 and Discussion and Limitations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "A unit of required book earns $R^*=\\rho/\\underline{c}$ and retains $g_T$ for growth. Capitalizing its residual payout gives $M_T=(R^*-g_T)/(r-g_T)$. Both differences are positive in the operating model.",
+      "decl": "CapitalConstrainedBankPbv.terminalMultiple",
+      "canonical_reference": "Section 2, terminal core multiple, and Theorem 8. Gordon (1959), pp. 99–105, paper bibliography entry inspected, full text unread.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "Only required book enters $\\underline{c}A_N M_T/(1+r)^N$. The date of valuation is the end of period $N$, discounted to date zero. Liquid excess capital enters separately at par.",
+      "decl": "CapitalConstrainedBankPbv.coreFranchiseValue",
+      "canonical_reference": "Section 2, terminal franchise present value, and Theorem 5, part 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$b_0=K_0-\\underline{c}A_0$ is an opening stock. For $1\\le t\\le N$, $b_t=(\\rho-\\underline{c}g)A_{t-1}$ deducts the increase in required capital from operating income. Carry belongs in the balance equation.",
+      "decl": "CapitalConstrainedBankPbv.headroomSurplus",
+      "canonical_reference": "Section 2, opening headroom and period surplus, and Propositions 2 and 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$K_0^+=K_0-d_0+e_0$ starts the roll-forward. Income is $\\rho A_{t-1}+r_0(K_{t-1}^+-\\underline{c}A_{t-1})$. After flows, every date requires $K_t^+\\ge\\underline{c}A_t$ and $d_t,e_t\\ge0$. The floor need not hold before adjustment.",
+      "decl": "CapitalConstrainedBankPbv.IsRawFeasiblePlan",
+      "canonical_reference": "Section 2, post-adjustment capital and raw feasibility, and Proposition 1. Feltham and Ohlson (1995), pp. 689–731, paper bibliography entry inspected, full text unread.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "Subtracting the floor gives $H_0+d_0-e_0=b_0$ and $H_t-(1+r_0)H_{t-1}+d_t-e_t=b_t$ thereafter. All three flows or stocks are nonnegative. There is no forced terminal payout or ban on simultaneous issuance and payout.",
+      "decl": "CapitalConstrainedBankPbv.IsFeasiblePlan",
+      "canonical_reference": "Section 2, headroom balance system, and Proposition 1, part 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "The objective sums $(d_t-(1+\\lambda)e_t)/(1+r)^t$ from $t=0$ to $N$, then adds $H_N/(1+r)^N$ and $V_{\\mathrm{core}}$. A dollar issued adds one dollar to capital but costs shareholders $1+\\lambda$. There is no default floor on value.",
+      "decl": "CapitalConstrainedBankPbv.planValue",
+      "canonical_reference": "Section 2, initial shareholder present value, and Propositions 2 and 3. See Discussion and Limitations on compulsory funding.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "The supremum ranges over payoffs of all feasible real plans. Proposition 1 establishes an attained maximum for every $K_0\\in\\mathbb R$ in the operating domain. Neither a finite grid nor a preselected policy limits the optimization.",
+      "decl": "CapitalConstrainedBankPbv.optValue",
+      "canonical_reference": "Section 2, optimization objective, and Proposition 1, part 2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$B(q)=V_{\\mathrm{core}}+\\sum_{t=0}^N q_t b_t/(1+r)^t$ prices each signed balance once. Any real sequence enters the identity. Dual feasibility makes the expression an upper bound. The shared terminal offset cancels even in the stated singular cases.",
+      "decl": "CapitalConstrainedBankPbv.dualBound",
+      "canonical_reference": "Proposition 2, shadow-price expression and gap identity.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "Payout and issuance give $1\\le q_t\\le1+\\lambda$. Carry gives $q_t\\ge(1+r_0)q_{t+1}/(1+r)$ for $t<N$. Terminal liquidation needs only $q_N\\ge1$, already included. No equality is imposed at maturity.",
+      "decl": "CapitalConstrainedBankPbv.IsDualFeasible",
+      "canonical_reference": "Proposition 2, multiplier inequalities and complementary slackness.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "For $x=(1+g)/(1+r)$ the polynomial is $1+(R^*-r)(\\frac{1}{1+r}\\sum_{k=0}^{N-1}x^k+x^N/(r-g_T))$. It equals the surplus and terminal payoff multiple for $-1<g\\le R^*$, including $x=1$ when admissible.",
+      "decl": "CapitalConstrainedBankPbv.vMinus",
+      "canonical_reference": "Proposition 3, part 3, and Theorem 7, parts 1 and 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "With $x=(1+g)/(1+r)$, the branch is $(1+\\lambda)+\\frac{(1+\\lambda)(R^*-r)}{1+r}\\sum_{k=0}^{N-1}x^k+(M_T-(1+\\lambda))x^N$. It charges issuance on deficits, preserves the terminal core and agrees with the other branch at $g=R^*$.",
+      "decl": "CapitalConstrainedBankPbv.vPlus",
+      "canonical_reference": "Section 4, dilutive polynomial, and Theorems 7 and 8.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "One retained dollar compounds at $r_0$ for $k$ periods. Avoided issuance discounted at $r$ gives $\\mu_k=(1+\\lambda)((1+r_0)/(1+r))^k$. The first price is $1+\\lambda$ and each step reduces it.",
+      "decl": "CapitalConstrainedBankPbv.shadowLadder",
+      "canonical_reference": "Section 3, discounted avoided issuance cost, and Theorems 4 and 5.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$k^*=\\max\\{0\\le k\\le N:\\mu_k>1\\}$ uses integer dates. The set contains zero because $\\lambda>0$. An exact tie at par is excluded, leaving room for the separate optimal tie family.",
+      "decl": "CapitalConstrainedBankPbv.kStar",
+      "canonical_reference": "Section 3, horizon definition, Theorem 4, part 1, and Corollary 6.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "For $g>R^*$, $D_j=(\\underline{c}g-\\rho)A_{j-1}$ and $H^{(m)}=\\sum_{j=1}^m D_j/(1+r_0)^j$. Funding compounds at the carry rate. $H^{(0)}=0$ and the geometric extension defines knots for every natural index.",
+      "decl": "CapitalConstrainedBankPbv.headroomKnot",
+      "canonical_reference": "Section 3, positive deficits and headroom knots, and Theorem 4.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "The unpaid tail is $\\sum_{t=m+1}^N D_t/(1+r)^t$. The zero-based sum starts at $m$, using the next period for discounting. It is empty at $m=N$. The issuance multiplier is applied outside this sum.",
+      "decl": "CapitalConstrainedBankPbv.tailDeficitPV",
+      "canonical_reference": "Section 3, affine pieces, and Theorem 5, part 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "For $0\\le m\\le k^*$, $\\Phi_m(b)$ prices $b-H^{(m)}$ at $\\mu_m$ and subtracts the remaining issuance cost in present value. The last piece uses $H^{(k^*)}$ and the same tail as the capped plan with slope $1$. The minimum visits exactly $k^*+2$ indices.",
+      "decl": "CapitalConstrainedBankPbv.bellmanPiece",
+      "canonical_reference": "Section 3, affine envelope functions, and Theorem 5, parts 1 and 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$v(g)=V_N^*(\\underline{c}A_0,A_0)/(\\underline{c}A_0)$ uses positive opening book and the optimized payoff. The domain is $g>-1$. Zero headroom is imposed only at entry, with future actions optimized.",
+      "decl": "CapitalConstrainedBankPbv.vGrowth",
+      "canonical_reference": "Section 4, zero-headroom P/TBV, and Theorems 7 through 9.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$R_{\\mathrm{crit}}=r+\\lambda(r-g_T)$ solves $M_T=1+\\lambda$. Here $r-g_T>0$ preserves inequality direction. Equality gives a growing right branch for $N\\ge2$ and a flat one for $N=1$.",
+      "decl": "CapitalConstrainedBankPbv.rCrit",
+      "canonical_reference": "Section 4, critical core return, and Theorem 8.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "For $N\\ge2$ and $x=(1+g)/(1+r)>0$, $Q(x)=N(M_T-(1+\\lambda))+\\frac{(1+\\lambda)(R^*-r)}{1+r}\\sum_{j=1}^{N-1}(N-j)x^{-j}$. The derivative factor $x^{N-1}/(1+r)$ is positive. The claimed unique root is sought for $g>R^*$.",
+      "decl": "CapitalConstrainedBankPbv.smoothPeakQ",
+      "canonical_reference": "Section 4, stationary equation, and Theorem 8, regime (iii).",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "Equating $\\underline{c}\\bar{w}L$ and $\\underline{\\ell}L$ for positive assets gives $\\bar{w}^*=\\underline{\\ell}/\\underline{c}$. The two floors share one capital numerator and use total assets as the unweighted exposure proxy.",
+      "decl": "CapitalConstrainedBankPbv.carw",
+      "canonical_reference": "Section 5.1, shared-capital floors, Proposition 10 and Discussion and Limitations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "For $\\bar{w}>0$ the return is $(a_0+a_1\\bar{w})/\\max(\\underline{c}\\bar{w},\\underline{\\ell})$. Both coefficients and floors are positive. The maximum enforces both floors on the same equity. Total assets $L>0$ cancel.",
+      "decl": "CapitalConstrainedBankPbv.returnOnReqCapital",
+      "canonical_reference": "Section 5.1, affine asset return, and Proposition 10, parts 1 through 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$\\Omega(g_T)=\\{\\bar{w}>0:R_{\\mathrm{req}}(\\bar{w})>g_T\\}$ requires strictly positive residual payout. It may be a proper interval. The whole positive ray is allowed exactly when $g_T\\le\\min(a_0/\\underline{\\ell},a_1/\\underline{c})$.",
+      "decl": "CapitalConstrainedBankPbv.selfFundingRiskDomain",
+      "canonical_reference": "Section 5.1, admissible risk densities, and Proposition 10, part 4.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$M_T(\\bar{w})=(R_{\\mathrm{req}}(\\bar{w})-g_T)/(r-g_T)$ capitalizes the residual return on required book. Under $-1<g_T<\\min(r,R_{\\mathrm{req}}(\\bar{w}^*))$ the positive denominator preserves rankings on $\\Omega(g_T)$.",
+      "decl": "CapitalConstrainedBankPbv.steadyStateMultiple",
+      "canonical_reference": "Section 5.1, steady-state valuation, and Proposition 10, part 4.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "For $g=g_T$, $c_0\\ge\\underline{c}$ and $R^*>\\max(0,g_T)$, payout of excess equity at par gives $1+(\\underline{c}/c_0)(R^*-r)/(r-g_T)$. Theorem 11 equates this expression to optimized value divided by opening book.",
+      "decl": "CapitalConstrainedBankPbv.trueMultiple",
+      "canonical_reference": "Section 5.2, immediate distribution benchmark, and Theorem 11, part 1. See Discussion and Limitations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$\\mathrm{ROTCE}_0=(\\underline{c}R^*+r_0(c_0-\\underline{c}))/c_0$ weights core and carry income by opening equity. It credits carry before immediate payout. The paper distinguishes this proxy from a period-average reported return.",
+      "decl": "CapitalConstrainedBankPbv.reportedRotce",
+      "canonical_reference": "Section 5.2, opening pre-payout proxy, and Theorem 11.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "abstract"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$(\\mathrm{ROTCE}_0-g_T)/(r-g_T)$ inserts the opening proxy without an excess-capital adjustment. The denominator is positive. The numerator may be negative and the comparison imposes no extra positivity screen.",
+      "decl": "CapitalConstrainedBankPbv.naiveMultiple",
+      "canonical_reference": "Section 5.2, unadjusted Gordon comparison, and Theorem 11. Gordon (1959), pp. 99–105, paper bibliography entry inspected, full text unread.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$L(\\xi)=V_N^*(K_0,A_0)-V_N^*(K_0-\\xi A_0,A_0)$ reoptimizes after the equity hit with assets and future parameters fixed. The function accepts all real $\\xi$. Charge-offs correspond to $\\xi\\ge0$.",
+      "decl": "CapitalConstrainedBankPbv.shockLoss",
+      "canonical_reference": "Section 5.3, instantaneous equity hit, Corollary 12 and Discussion and Limitations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "scope"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$J=0$ for $g\\le R^*$ and $J=H^{(k^*)}$ for $g>R^*$. This is the dollar threshold for the par slope, including $k^*=0$. In a tie an optimal plan can retain more than this threshold.",
+      "decl": "CapitalConstrainedBankPbv.hoardingCap",
+      "canonical_reference": "Section 5.3, regime-dependent cap, and Corollary 12, part 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    },
+    {
+      "discipline": "econ-finance",
+      "fidelity": "exact",
+      "notes": "$\\Lambda(\\xi)=L(\\xi)/(\\xi A_0)$ divides by the dollar shock. All bounds and equality tests require $\\xi>0$ with $A_0>0$. This is a secant slope per dollar. The marginal ladder is a separate derivative statement.",
+      "decl": "CapitalConstrainedBankPbv.avgShockAmplification",
+      "canonical_reference": "Section 5.3, average loss per dollar, and Corollary 12, part 3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "lean_theorem": "CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.headroom_reduction_and_homogeneity_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": false,
+      "informal_statement": "Statement: Under `ValidOperatingParams N A_0 cBar rho r0 r lam g gT` and any `K_0 : R`:\n1. For any `(H, d, e) : Fin (N + 1) -> R`, raw CET1 capital feasibility `IsRawFeasiblePlan` for `K_t^+ = cBar * A_t + H_t` is equivalent to linear headroom feasibility `IsFeasiblePlan`.\n2. The feasible set is non-empty, `optValue` is finite and attained (`IsGreatest`), and `optValue` is positively homogeneous of degree 1 in `(K_0, A_0)`: for every `alpha > 0`, `optValue N (alpha * K_0) (alpha * A_0) ... = alpha * optValue N K_0 A_0 ...`.\n3. For every `K_0 > 0`, `optValue N K_0 A_0 ... / K_0 = optValue N (K_0 / A_0) 1 ... / (K_0 / A_0)`.",
+      "lean_statement_sha256": "f1ab5f1fcef33b134afda685281d4a6ccef973a8b72d782b560a758c64140435",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "lean_theorem": "CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.weak_duality_and_complementary_slackness_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": false,
+      "informal_statement": "Statement: For any `N`, `-1 < r`, any feasible plan `(H, d, e)`, and any real sequence `q : Fin (N + 1) -> R`:\n1. The exact four-sum telescoping gap identity holds between `dualBound q - planValue H d e` and the discounted carry, terminal headroom, dividend, and issuance slack sums.\n2. Whenever `IsDualFeasible r0 r lam q`, `planValue H d e <= dualBound q`, with equality if and only if every summand on the right-hand side vanishes (complementary slackness).",
+      "lean_statement_sha256": "fc5492cd6b2a41a45c9b60e703ed06fab1de24948d0e55ccc3109ba4da161e92",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "lean_theorem": "CapitalConstrainedBankPbv.self_funding_regime",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.self_funding_regime_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": false,
+      "informal_statement": "Statement: Under `ValidOperatingParams` and `g <= rho / cBar` (self-funding regime), for any `K_0 : R`:\n1. The zero-hoarding plan (`H = 0`, `d_0 = max(0, b_0)`, `e_0 = max(0, -b_0)`, `d_t = b_t`, `e_t = 0` for `t >= 1`) is feasible and optimal.\n2. A feasible plan `(H, d, e)` is optimal if and only if `H_t = 0` (`0 <= t <= N - 1`), `d_0 = max(0, b_0)`, `e_0 = max(0, -b_0)`, `e_t = 0` (`1 <= t <= N`), `d_t = b_t` (`1 <= t <= N - 1`), and `d_N + H_N = b_N`; when `g = rho / cBar`, optimality forces `d_N = 0` and `H_N = 0`.\n3. `optValue` equals `cBar * A_0 * vMinus + (if 0 <= b_0 then b_0 else (1 + lam) * b_0)`, `vMinus` equals its explicit period-surplus sum plus `M_T * x^N`, and `K |-> optValue` has derivative `1 + lam` for `K < cBar * A_0`, derivative `1` for `K > cBar * A_0`, left derivative `1 + lam` at `cBar * A_0`, and right derivative `1` at `cBar * A_0`.",
+      "lean_statement_sha256": "a830b6cee4ef4e5626a194c2329bda350abcf290e0d8d862f9b8bf23d3f7f4b6",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "lean_theorem": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.hoarding_horizon_phase_transition_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": true,
+      "informal_statement": "Statement: Under `ValidOperatingParams` and `rho / cBar < g` (deficit-growth regime), for any `K_0 : R`:\n1. `kStar <= N`, `1 < shadowLadder kStar`, `1 < shadowLadder k <-> k <= kStar` for all `k <= N`, `kStar = min N (Nat.ceil (log(1 + lam) / log((1 + r)/(1 + r0))) - 1)`, `headroomKnot 0 = 0`, and `headroomKnot` is strictly increasing.\n2. In the deficit regime (`b_0 < 0`), the partial hoarding regime (`b_0 in [H^{(m)}, H^{(m+1)})` for `m < k*`), and the capped hoarding + immediate payout regime (`b_0 >= H^{(k*)}`), the explicit hoarding-and-burn plan is feasible and optimal (with strictly positive exhaustion issuance at period `m + 1` in the partial regime).\n3. The optimal plan is strictly unique for all `b_0 <= H^{(k*)}`, and also strictly unique for `b_0 > H^{(k*)}` whenever `k* = N` or `mu_{k*+1} < 1`. In the exact boundary tie case `b_0 > H^{(k*)}`, `k* < N`, and `mu_{k*+1} = 1`, the interval `[H^{(k*)}, min(b_0, H^{(k*+1)})]` is strictly nondegenerate (`H^{(k*)} < min(b_0, H^{(k*+1)})`), and a triple `(H, d, e)` is feasible and attains `optValue` if and only if it belongs to the exact one-parameter family indexed by `H_0 in [H^{(k*)}, min(b_0, H^{(k*+1)})]` (so every `H_0` in that interval yields a feasible optimal plan).",
+      "lean_statement_sha256": "8d10ea7e0d73cf11d7802424ff281e37884d46d0002cec36bc62553d9d8616ac",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "lean_theorem": "CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.bellman_envelope_and_shadow_ladder_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": true,
+      "informal_statement": "Statement: Under `ValidOperatingParams` and `rho / cBar < g`:\n1. For every `K_0 : R`, `optValue` equals `V_core + inf'_{m in range (k* + 2)} bellmanPiece m (K_0 - cBar * A_0)`.\n2. `K |-> optValue` is continuous and concave on `R`.\n3. `mu_0 = 1 + lam`, `mu_j < mu_i` for `i < j <= k*`, and `1 < mu_{k*}`.\n4. `optValue` matches `V_core + Phi_0` on `(-infty, cBar * A_0)` with derivative `1 + lam`, `V_core + Phi_{m+1}` on `(cBar * A_0 + H^{(m)}, cBar * A_0 + H^{(m+1)})` (`m < k*`) with derivative `mu_{m+1}`, and `V_core + Phi_{k*+1}` on `(cBar * A_0 + H^{(k*)}, infty)` with derivative `1`.\n5. At every knot `cBar * A_0 + H^{(m)}` (`m <= k*`), the left slope `mu_m` strictly exceeds the right slope (`mu_{m+1}` for `m < k*`, `1` for `m = k*`), so `optValue` is non-differentiable at all `k* + 1` knots (exact `k* + 2` maximal affine pieces).",
+      "lean_statement_sha256": "0aa306c3d11bd8053a39ab07a5e9f52085d63d393f8f81cbcab33608462c8b4b",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "lean_theorem": "CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium",
+      "nonvacuous_witness": "",
+      "witness_coverage": "inapplicable",
+      "is_main": false,
+      "informal_statement": "Statement:\n1. `kStar N r0 r lam` is non-decreasing in `lam > 0`, non-decreasing in `r0 in [0, r)`, non-decreasing in `N >= 1`, and non-increasing in `r > r0`.\n2. For `N >= 1, 0 <= r0 < r, 0 < lam`, `1 <= kStar <-> 1 < (1 + lam) * ((1 + r0) / (1 + r)) <-> (r - r0) / (1 + r0) < lam`.\n3. Whenever `ValidOperatingParams`, `rho / cBar < g`, and `1 <= kStar`, every off-knot `K in (cBar * A_0, cBar * A_0 + H^{(k*)})` has derivative `s >= mu_{k*} > 1`, every interior knot `1 <= m < k*` has left slope `mu_m > 1` and right slope `mu_{m+1} > 1`, the upper knot `cBar * A_0 + H^{(k*)}` has left slope `mu_{k*} > 1`, and the floor `cBar * A_0` has right slope `mu_1 > 1`.",
+      "lean_statement_sha256": "bd411c095a6f13a8086c7891310e244accecb13322e4b78ed65197f67db41fbc",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "lean_theorem": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.growth_kink_slope_discontinuity_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": true,
+      "informal_statement": "Statement: Under standing parameter assumptions with `N >= 1`, for `v(g) = vGrowth ... g` and `R* = rho / cBar`:\n1. `v(g) = vMinus(g)` for `-1 < g <= R*`, `v(g) = vPlus(g)` for `g >= R*`, and `vMinus(R*) = vPlus(R*)`.\n2. `v` is continuous on `(-1, infty)` and `ContDiffOn R top` on `(-1, R*)` and `(R*, infty)`.\n3. `v` has left derivative `deriv vMinus R*` and right derivative `deriv vPlus R*` at `g = R*`, with exact negative slope jump `deriv vPlus R* - deriv vMinus R* = -lam * sum_{t=0}^{N-1} (1 + R*)^t / (1 + r)^{t+1} < 0`.",
+      "lean_statement_sha256": "2930348c59fbd83869bf6917b0865a7e5077b098cda0ea8e7c89cbfde066b0d7",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "lean_theorem": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.growth_kink_four_regime_phase_diagram_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": true,
+      "informal_statement": "Statement: Under standing parameter assumptions with `N >= 1`, `R* = rho / cBar`, `R_crit = r + lam * (r - g_T)`:\n1. `r < R_crit` and `M_T < 1 + lam <-> R* < R_crit`.\n2. For `N >= 2`, `v(g)` on `(-1, infty)` satisfies the exact four-regime partition:\n   - Regime (i) (`R* < r`): strictly decreasing on `(-1, infty)` with limit `-infty`; (`R* = r`): identically `1` on `(-1, r]`, equals `1 + lam * (1 - x^N)` and strictly decreasing on `[r, infty)` with limit `-infty`.\n   - Regime (ii) (`r < R* < R_crit` and `v_+'(R*) <= 0`): strictly increasing on `(-1, R*]`, strictly decreasing on `[R*, infty)` with limit `-infty`, unique global maximum at non-differentiable kink `R*`.\n   - Regime (iii) (`r < R* < R_crit` and `v_+'(R*) > 0`): unique `g_peak > R*` solving `Q((1 + g_peak)/(1 + r)) = 0` with `HasDerivAt v 0 g_peak`, strictly increasing on `(-1, g_peak]`, strictly decreasing on `[g_peak, infty)` with limit `-infty`, unique global maximum at `g_peak`.\n   - Regime (iv) (`R* >= R_crit`): strictly increasing on `(-1, infty)` with limit `+infty`.\n   - All four regimes are non-empty for every `N >= 2`.\n3. Boundary remark for `N = 1`: `v_+'(g) = (M_T - (1 + lam)) / (1 + r)` is constant on `(-1, infty)`; Regime (ii) holds on the entire band `r < R* < R_crit`; at `R* = R_crit`, `v` is constant on `[R*, infty)`; for `R* > R_crit`, `v` is strictly increasing on `(-1, infty)`.",
+      "lean_statement_sha256": "c53107379fc1838a5b146b40906b78a93d1d7a02f30c835e4b4b93b5de63fae8",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "lean_theorem": "CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.reverse_ptbv_two_branch_noninjectivity_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": true,
+      "informal_statement": "Statement: Under `N >= 2` and Regimes (ii)-(iii) (`r < R* < R_crit`), with `v_min^- = (1 + R*) / (1 + r)`:\nthere exists `g_peak >= R*` with `lim_{g -> -1^+} v(g) = v_min^-`, `1 < v_min^- < v(g_peak)`, such that for every `P : R`:\n1. `{g > -1 : v(g) = P}` is empty for `P > v(g_peak)`, equals `{g_peak}` for `P = v(g_peak)`, equals `{g_1, g_2}` with `-1 < g_1 < g_peak < g_2` for `v_min^- < P < v(g_peak)`, and equals `{g_2}` with `g_peak < g_2` for `P <= v_min^-`.\n2. In Regime (ii) (`g_peak = R*`), every `P in (v_min^-, v(R*))` gives one self-funding root `g_1 < R*` and one dilutive root `g_2 > R*`.\n3. In Regime (iii) (`R* < g_peak`), every `P in (v_min^-, v(R*)]` gives `g_1 <= R* < g_peak < g_2`, while every `P in (v(R*), v(g_peak))` gives two dilutive roots `R* < g_1 < g_peak < g_2`.\n4. Restricting to `g >= 0`, `v_min^- < v(0) < v(g_peak)`, and every `P in [v(0), v(g_peak))` yields `{g >= 0 : v(g) = P} = {g_1, g_2}` with `0 <= g_1 < g_peak < g_2`.",
+      "lean_statement_sha256": "6a6049e6cf60a9b77624b90332e45f048cab483d6f3e6db9a42f053db2d35c55",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "lean_theorem": "CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.dual_constraint_risk_density_valuation_kink_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": false,
+      "informal_statement": "Statement: For `L, cBar, lBar, a0, a1 > 0`, building on the Basel III CARW threshold `w* = lBar / cBar` (Kiema & Jokivuolle 2014; Fender & Lewrick 2015; Pfeifer, Holub, Pikhart & Hodula 2017; Pfeifer & Pikhart 2019), for `R_req(w) = (a0 + a1 * w) / max(cBar * w, lBar)`:\n1. `R_req` is invariant to total asset scale `L > 0`, continuous on `(0, infty)`, strictly increasing and linear with slope `a1 / lBar > 0` on `(0, w*]`, and strictly decreasing and strictly convex on `[w*, infty)` with first derivative `-a0 / (cBar * w^2) < 0` and second derivative `2 * a0 / (cBar * w^3) > 0`.\n2. `R_req` achieves its unique global maximum at `w*` with value `a0 / lBar + a1 / cBar`, with limits `a0 / lBar` as `w -> 0^+` and `a1 / cBar` as `w -> infty`.\n3. The derivative jump at `w*` equals `-(a0 * cBar + a1 * lBar) / lBar^2 = -R_req(w*) / w* < 0`.\n4. For any fixed `r > 0` and `-1 < g_T < min(r, R_req(w*))`, `Omega(g_T) = {w > 0 : R_req(w) > g_T}` is an open order-connected set (non-empty open interval) containing `w*`; on `Omega(g_T)`, `M_T(w) = (R_req(w) - g_T) / (r - g_T)` attains its unique global maximum at `w*` with derivative jump `-R_req(w*) / (w* * (r - g_T))`; and `Omega(g_T) = (0, infty) <-> g_T <= min(a0 / lBar, a1 / cBar)`.",
+      "lean_statement_sha256": "ebc5427281ca18c70c9ec9e1e893546795f2b1f12b40a4ef9f2233ff3653d1ad",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "lean_theorem": "CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.rotce_distortion_and_ranking_inversion_cone_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": true,
+      "informal_statement": "Statement: Under `N >= 1`, `A_0, cBar, r, lam > 0`, `0 <= r0 < r`, `-1 < g_T < r`:\n1. For every `c_0 >= cBar` and `R* > max(0, g_T)`, at `g = g_T` and `rho = cBar * R*`, `optValue / (c_0 * A_0) = trueMultiple cBar r g_T c_0 R*`, `trueMultiple - naiveMultiple = ((c_0 - cBar) / c_0) * ((r - r0) / (r - g_T))`, `naiveMultiple < trueMultiple <-> cBar < c_0`, and `trueMultiple = naiveMultiple <-> c_0 = cBar`.\n2. For any two banks `(c_A, R_A*)` and `(c_B, R_B*)` with `c_A, c_B >= cBar` and `R_A*, R_B* > max(0, g_T)`, letting `theta = c_B / c_A`, `L = r + theta * (R_A* - r)`, `U_B = r0 + theta * (R_A* - r0)`:\n   - `ROTCE_0(B) < ROTCE_0(A) <-> M_naive(B) < M_naive(A)`;\n   - `M_true(B) > M_true(A) /\\ ROTCE_0(B) < ROTCE_0(A) <-> c_A < c_B /\\ max(0, g_T, L) < R_B* < U_B`;\n   - for `c_B <= c_A`, `U_B <= L`;\n   - for `c_A < c_B`, `(theta - 1) * (r - r0) > 0`, the interval `(max(0, g_T, L), U_B)` is non-empty iff `U_B > max(0, g_T)` (automatic if `R_A* >= r0`), and attains full width `(theta - 1) * (r - r0)` iff `L >= max(0, g_T)` (automatic if `R_A* >= r`).",
+      "lean_statement_sha256": "daed7739708f03e5f819a9fb5d8b2fe03e62c30f3dfb58fe35a3a19f1c8003e9",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "lean_theorem": "CapitalConstrainedBankPbv.charge_off_shock_amplification",
+      "nonvacuous_witness": "CapitalConstrainedBankPbv.Sanity.charge_off_shock_amplification_nonvacuous",
+      "witness_coverage": "required",
+      "is_main": false,
+      "informal_statement": "Statement: Under `ValidOperatingParams` and any `K_0 : R`, with `L(xi) = shockLoss ... xi`, `J = hoardingCap ...`, `Lambda(xi) = avgShockAmplification ... xi`, `c_0 = K_0 / A_0`, `h_0 = c_0 - cBar`:\n1. `L` is continuous, convex, and strictly increasing on `[0, infty)` with `L(0) = 0`.\n2. Off the finite kink set, `HasDerivAt (fun x => L x / A_0) s xi` holds with `s = 1` above `cBar` (`g <= R*`) or above `cBar + H^{(k*)} / A_0` (`g > R*`), `s = mu_{m+1}` on `(H^{(m)} / A_0, H^{(m+1)} / A_0)` for `m < k*` (`g > R*`), and `s = 1 + lam` when `c_0 - xi < cBar`.\n3. `Lambda` is non-decreasing on `(0, infty)`; for every `xi > 0`, `1 <= Lambda(xi) <= 1 + lam`, `Lambda(xi) = 1 <-> cBar + J / A_0 <= c_0 - xi`, `Lambda(xi) = 1 + lam <-> c_0 <= cBar`, and whenever `g > R*`, `k* >= 1`, and `0 <= h_0 - xi < J / A_0`, `1 < Lambda(xi)` and `cBar <= c_0 - xi`.",
+      "lean_statement_sha256": "2b95a7068dab82df3fc7e31e21d09f887a96fd34e9de8333d76932eb6633fcbf",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "file": "Challenge.lean",
+      "line": 95,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.IsDualFeasible",
+      "snippet": "(∀ t : Fin N, (1 + r0) / (1 + r) * q t.succ ≤ q t.castSucc)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C2 assumes r>-1, so discounted carry has positive denominator. Feasible prices are only needed for the bound and equality test."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.IsFeasiblePlan",
+      "snippet": "H 0 + d 0 - e 0 = headroomSurplus K₀ A₀ cBar rho g 0 ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The zeroes are date indices. H, d and e take real values, so subtracting issuance allows a negative initial surplus."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 57,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.IsRawFeasiblePlan",
+      "snippet": "Kplus 0 = K₀ - d 0 + e 0 ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "K₀ and d(0) are real amounts. Their difference can be negative before e(0) restores the floor."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 34,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.ValidOperatingParams",
+      "snippet": "-1 < g ∧ -1 < gT ∧ gT < min r (rho / cBar)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The same conjunction requires cBar>0. Its zero case cannot satisfy the predicate regardless of total division."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 189,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.avgShockAmplification",
+      "snippet": "shockLoss N K₀ A₀ cBar rho r0 r lam g gT xi / (xi * A₀)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C12 uses the ratio only on xi>0 with A₀>0. At zero the separate assertion concerns L(0), never the quotient."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 129,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.bellmanPiece",
+      "snippet": "shadowLadder r0 r lam m * (b - headroomKnot A₀ cBar rho r0 g m) -",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "Both b-B_m and subtraction of the friction-adjusted tail occur in ℝ. Negative piece values are retained."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 356,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder",
+      "snippet": "(hgR : rho / cBar < g) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C5 assumes ValidOperatingParams, giving cBar>0 in the deficit test and positive discount bases for every piece."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 362,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.bellman_envelope_and_shadow_ladder",
+      "snippet": "(fun m => bellmanPiece N A₀ cBar rho r0 r lam g m (K₀ - cBar * A₀))) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The piece argument K₀-cBar A₀ is signed real headroom, including the entire negative ray. Only the index m is natural."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 151,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.carw",
+      "snippet": "lBar / cBar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C10 has cBar>0 and lBar>0, giving a strictly positive, finite crossover lBar/cBar."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 634,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.charge_off_shock_amplification",
+      "snippet": "let c₀ := K₀ / A₀",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C12 has A₀>0 for K₀/A₀, all normalized knots and L/A₀, and cBar>0 in the regime test. K₀ need not be positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 635,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.charge_off_shock_amplification",
+      "snippet": "let h₀ := c₀ - cBar",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "Both c₀ and cBar are real ratios. Negative h₀ and post-charge shortfalls survive subtraction."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 46,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.coreFranchiseValue",
+      "snippet": "cBar * rwa A₀ g N * terminalMultiple (rho / cBar) r gT / (1 + r) ^ N",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "On operating inputs cBar, r-gT and 1+r are positive. In C2 only 1+r is guaranteed positive. The identical core cancels even at cBar=0 or gT=r, independently of the value assigned there."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.dualBound",
+      "snippet": "(∑ t : Fin (N + 1), q t / (1 + r) ^ (t : ℕ) * headroomSurplus K₀ A₀ cBar rho g (t : ℕ)) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The only direct divisor in the sum is a power of 1+r, positive for r>-1 including t=0. The common core cancels from C2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 561,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.dual_constraint_risk_density_valuation_kink",
+      "snippet": "(∀ w > 0, ((a0 + a1 * w) * L) / (max (cBar * w) lBar * L) = Rreq w) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "L and lBar are positive, so max(cBar w,lBar)L>0. Branch and jump divisors use positive cBar, lBar, w and w*. Terminal clauses also require gT<r."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 456,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "snippet": "(hgTlo : -1 < gT) (hgT : gT < min r (rho / cBar)) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C8 requires positive cBar and r and gT<r, also for the primed witnesses. Each Q test has g>R>0, so x and its powers are positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 468,
+      "kind": "junk_value_api",
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "snippet": "(r < RStar → RStar < Rc → deriv (vPlus N RStar r lam gT) RStar ≤ 0 →",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "In Theorem 8, deriv always acts on vPlus with the parameters fixed. Writing $x=(1+g)/(1+r)$, the branch is a constant plus a finite sum of powers of $x$ and a multiple of $x^N$. The denominators $1+r$ and $r-g_T$ are positive. This polynomial is differentiable at every real growth rate, including the kink of the joined curve. The same guards hold for the existential witnesses. For $N=1$ the derivative is the constant $(M_T-(1+\\lambda))/(1+r)$, so zero at the threshold is genuine."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 465,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_four_regime_phase_diagram",
+      "snippet": "(∀ g ≥ r, v g = 1 + lam * (1 - ((1 + g) / (1 + r)) ^ N)) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The power is real with a natural exponent. For g>r the expression 1-x^N is strictly negative and is never truncated."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 436,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "snippet": "(hgTlo : -1 < gT) (hgT : gT < min r (rho / cBar)) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C7 has cBar>0 and r>0. Thus R is defined, every (1+r)^(t+1) is positive and gT<r protects the terminal coefficient."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 445,
+      "kind": "junk_value_api",
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "snippet": "HasDerivWithinAt v (deriv (vMinus N RStar r gT) RStar) (Set.Iic RStar) RStar ∧",
+      "details": [
+        "deriv"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "In Theorem 7, both vMinus and vPlus are finite real polynomials in growth with constant denominators $1+r>0$ and $r-g_T>0$. Each has a two-sided derivative at $R^*$. The specification identifies those values with the respective one-sided derivatives of vGrowth using HasDerivWithinAt. It never evaluates deriv on the nonsmooth joined curve at its kink. Their difference is the strictly negative discounted sum in the statement."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 447,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.growth_kink_slope_discontinuity",
+      "snippet": "deriv (vPlus N RStar r lam gT) RStar - deriv (vMinus N RStar r gT) RStar =",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The difference of two real derivatives is real. Its strict negativity would be impossible under natural truncation."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.headroomKnot",
+      "snippet": "∑ j ∈ Finset.range k, ((cBar * g - rho) * A₀ * (1 + g) ^ j) / (1 + r0) ^ (j + 1)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The knot discounts each deficit by (1+r0)^(j+1), at least one under 0≤r0."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.headroomKnot",
+      "snippet": "∑ j ∈ Finset.range k, ((cBar * g - rho) * A₀ * (1 + g) ^ j) / (1 + r0) ^ (j + 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "cBar g-rho is a real spread and positive for the deficit knots. The natural j only indexes and exponentiates."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 50,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.headroomSurplus",
+      "snippet": "| 0 => K₀ - cBar * A₀",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The initial surplus K₀-cBar A₀ is real and can be negative, exactly the initial issue case."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 210,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.headroom_reduction_and_homogeneity",
+      "snippet": "optValue N K₀ A₀ cBar rho r0 r lam g gT / K₀ =",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The normalized identity is conditional on K₀>0. A₀>0 ensures both K₀/A₀ and the final normalized divisor are positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 184,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.hoardingCap",
+      "snippet": "if g ≤ rho / cBar then 0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The cap is used under C12 with cBar>0. Equality in g≤rho/cBar selects zero as required."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 408,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium",
+      "snippet": "(1 ≤ kStar N r0 r lam ↔ 1 < (1 + lam) * ((1 + r0) / (1 + r))) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The threshold assumptions imply 1+r>1+r0≥1. The premium clause additionally supplies cBar>0 through its operating predicate."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 409,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_monotonicity_and_shadow_premium",
+      "snippet": "(1 < (1 + lam) * ((1 + r0) / (1 + r)) ↔ (r - r0) / (1 + r0) < lam)) ∧",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The threshold numerator r-r0 is a real spread, strictly positive by hypothesis. No natural predecessor is used."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 278,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "snippet": "(hgR : rho / cBar < g) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The operating predicate gives cBar>0, 1+r0≥1 and (1+r)/(1+r0)>1. The logarithm in the denominator is strictly positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 284,
+      "kind": "junk_value_api",
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "snippet": "ks = min N (Nat.ceil (Real.log (1 + lam) / Real.log ((1 + r) / (1 + r0))) - 1) ∧",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "Both log arguments exceed one since lam>0 and r>r0≥0. Neither log uses zero or negative inputs, and their positive quotient has ceiling at least one."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 279,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.hoarding_horizon_phase_transition",
+      "snippet": "let b₀ := K₀ - cBar * A₀",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "At line 279 the initial difference is real. The kernel detects natural subtraction at line 284. The log quotient is positive, so its natural ceiling is at least one. Subtracting one implements strict exclusion of an integer tie without underflow."
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "CapitalConstrainedBankPbv.kStar",
+      "snippet": "",
+      "details": [
+        "Finset.sup"
+      ],
+      "sources": [
+        "kernel"
+      ],
+      "source": "kernel",
+      "justification": "Challenge.lean 114-115 takes Finset.sup in ℕ. At index 0 the price is 1+lam>1 on the relevant domain, including N=0 in C6. The filtered range is nonempty."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 175,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.naiveMultiple",
+      "snippet": "(reportedRotce cBar r0 c0 RStar - gT) / (r - gT)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C11 imposes gT<r and c₀≥cBar>0, protecting both the Gordon spread and the embedded ROTCE denominator."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 82,
+      "kind": "junk_value_api",
+      "declaration": "CapitalConstrainedBankPbv.optValue",
+      "snippet": "sSup {v : ℝ | ∃ H d e : Fin (N + 1) → ℝ,",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "Proposition 1 (C1) gives feasible plans and IsGreatest for optValue on the very set of feasible plan payoffs used by sSup, for every real $K_0$ under ValidOperatingParams. Membership supplies a payoff and greatestness supplies a finite upper bound. Independently, zero headroom with positive and negative surplus parts as payouts and issues is feasible, and the constant unit dual sequence bounds all payoffs by Proposition 2. Positive scaling, zero initial headroom, and a shock to initial capital preserve the required domain. No economic assertion uses an empty or unbounded supremum."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 76,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.planValue",
+      "snippet": "(∑ t : Fin (N + 1), (d t - (1 + lam) * e t) / (1 + r) ^ (t : ℕ)) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "All cash-flow and liquidation denominators are powers of 1+r>0, including in C2. Its shared terminal core is an additive constant independent of the plan."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 76,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.planValue",
+      "snippet": "(∑ t : Fin (N + 1), (d t - (1 + lam) * e t) / (1 + r) ^ (t : ℕ)) +",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "Real dividend less gross issuance cost can be negative. Natural time enters the discount exponent only."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 171,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.reportedRotce",
+      "snippet": "(cBar * RStar + r0 * (c0 - cBar)) / c0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "All single-bank and pair evaluations in C11 have opening capital ratio at least cBar>0."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 155,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.returnOnReqCapital",
+      "snippet": "(a0 + a1 * w) / max (cBar * w) lBar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The maximum is bounded below by lBar>0 throughout C10. This also covers the return inside the domain predicate."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 521,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.reverse_ptbv_two_branch_noninjectivity",
+      "snippet": "(hgTlo : -1 < gT) (hgT : gT < min r (rho / cBar))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C9 fixes positive cBar and r with gT<r. The left limit divides by 1+r, never by the vanishing 1+g."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 603,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone",
+      "snippet": "optValue N (c0 * A₀) A₀ cBar (cBar * RStar) r0 r lam gT gT / (c0 * A₀) =",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "c₀ A₀, c₀, cA, cB and r-gT are positive by the outer and bank-specific hypotheses. In particular theta is well defined."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 605,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.rotce_distortion_and_ranking_inversion_cone",
+      "snippet": "trueMultiple cBar r gT c0 RStar - naiveMultiple cBar r0 r gT c0 RStar =",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "Both multiples are real. The cone endpoints, width and distortion use real differences, so clipping arises only from the stated max."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 240,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.self_funding_regime",
+      "snippet": "(hgR : g ≤ rho / cBar) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "In C3 cBar>0, r>0 and gT<r protect R, every discounted surplus and the terminal price."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 242,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.self_funding_regime",
+      "snippet": "if t = 0 then max 0 (K₀ - cBar * A₀) else headroomSurplus K₀ A₀ cBar rho g (t : ℕ)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The dividend uses an explicit real positive part. The real negative part is separately issued, preserving b₀<0."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 111,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.shadowLadder",
+      "snippet": "(1 + lam) * ((1 + r0) / (1 + r)) ^ k",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "Every ladder comparison uses r>r0≥0. The positive base ratio is strictly below one, and its zeroth power is one."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 179,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.shockLoss",
+      "snippet": "optValue N K₀ A₀ cBar rho r0 r lam g gT -",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "Both optimum values and the shifted K₀-xi A₀ are real. The shock may push capital below zero without clipping."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 146,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.smoothPeakQ",
+      "snippet": "((1 + lam) * (RStar - r) / (1 + r)) *",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C8 evaluates Q only at x=(1+g)/(1+r)>0 for g>R. All inverse powers, 1+r and the embedded spread r-gT are nonzero."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 145,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.smoothPeakQ",
+      "snippet": "(N : ℝ) * (terminalMultiple RStar r gT - (1 + lam)) +",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The terminal coefficient can be negative. Both N and j are cast to ℝ before N-j, and 1≤j<N also ensures positive weights."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 163,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.steadyStateMultiple",
+      "snippet": "(returnOnReqCapital a0 a1 cBar lBar w - gT) / (r - gT)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C10 evaluates the multiple under gT<min(r,Rreq(w*)), making the spread positive. The return denominator is at least lBar>0."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.tailDeficitPV",
+      "snippet": "∑ t ∈ Finset.Ico m N, ((cBar * g - rho) * A₀ * (1 + g) ^ t) / (1 + r) ^ (t + 1)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C4-C6 use r>0 for discounted tail costs. When m≥N the sum is empty by design."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.tailDeficitPV",
+      "snippet": "∑ t ∈ Finset.Ico m N, ((cBar * g - rho) * A₀ * (1 + g) ^ t) / (1 + r) ^ (t + 1)",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The numerator uses a signed real deficit spread. The bounds m and N select a half-open range without computing a truncated length."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 42,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.terminalMultiple",
+      "snippet": "(RStar - gT) / (r - gT)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "Standing inputs require gT<r. C2 alone permits equality, but translating both values by any common constant preserves gap, order and equality. No economic multiple is inferred at that singularity."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 167,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.trueMultiple",
+      "snippet": "1 + (cBar / c0) * ((RStar - r) / (r - gT))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C11 has c₀≥cBar>0 and gT<r, also when substituting either bank. Both book and spread divisors are positive."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 137,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.vGrowth",
+      "snippet": "optValue N (cBar * A₀) A₀ cBar rho r0 r lam g gT / (cBar * A₀)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C7-C9 assume cBar and A₀ strictly positive. Their product is the same book amount used in the optimum and the normalization."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 100,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.vMinus",
+      "snippet": "((1 / (1 + r)) * (∑ k ∈ Finset.range N, ((1 + g) / (1 + r)) ^ k) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "On the self-funded and growth domains, 1+r and r-gT are positive. The polynomial sum never divides by 1-x, even at g=r."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 99,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.vMinus",
+      "snippet": "1 + (RStar - r) *",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "R-r is real, so the below-par regime retains its negative coefficient. N and k only index powers and sums."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 106,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.vPlus",
+      "snippet": "((1 + lam) * (RStar - r) / (1 + r)) * (∑ k ∈ Finset.range N, ((1 + g) / (1 + r)) ^ k) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "The growth assumptions give 1+r>0 and r-gT>0. The dilutive polynomial uses no reciprocal of the varying growth rate."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 106,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.vPlus",
+      "snippet": "((1 + lam) * (RStar - r) / (1 + r)) * (∑ k ∈ Finset.range N, ((1 + g) / (1 + r)) ^ k) +",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "R-r and M_T-(1+lam) are real differences. Negative leading coefficients are essential to the declining tail."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 222,
+      "kind": "division_operator",
+      "declaration": "CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness",
+      "snippet": "H t.castSucc / (1 + r) ^ (t : ℕ) * (q t.castSucc - (1 + r0) / (1 + r) * q t.succ)) +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "source": "static",
+      "justification": "C2 directly assumes r>-1, enough for every discount power and carry ratio. No division by 1+r0 occurs. The possibly singular common core cancels."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 220,
+      "kind": "nat_truncating_sub",
+      "declaration": "CapitalConstrainedBankPbv.weak_duality_and_complementary_slackness",
+      "snippet": "(dualBound K₀ A₀ cBar rho r g gT q - planValue A₀ cBar rho r lam g gT H d e =",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "source": "static",
+      "justification": "The gap and all slack differences lie in ℝ, so an arbitrary q can yield a negative gap. Nonnegativity comes from dual feasibility."
+    }
+  ],
+  "shipped_source_files": 11
+}

@@ -1,0 +1,301 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Capital-Constrained Bank Equity Valuation: Exact Hoarding-Horizon Bellman Ladders, Growth-Kink Phase Diagrams, and ROTCE Ranking Inversion"
+  description: "Deterministic banks distribute, raise or hoard CET1 K_t^+>=\\underline{c}A_t (TBV) on RWA A_t=A_0(1+g)^t with mandatory shortfall funding through N (no default). Take N>=1,A_0>0,g>-1,\\rho>0,R^*=\\rho/\\underline{c},\\underline{c}>0, carry r_0 in [0,r),r>0, par payout, uncapped net-dollar issuance cost \\lambda>0, terminal self-funding Gordon core M_T=(R^*-g_T)/(r-g_T) with -1<g_T<min(r,R^*). Value for g>R^* is concave in K_0 with slopes \\mu_m=(1+\\lambda)((1+r_0)/(1+r))^m through k^*=max{k<= N:\\mu_k>1}, then 1. With H^{(k^*)} funding the first k^* deficits, optimal hoards are non-unique if k^*<N,\\mu_{k^*+1}=1,K_0-\\underline{c}A_0>H^{(k^*)}. P/TBV v(g) at K_0=\\underline{c}A_0 has v_+'(R^*)-v_-'(R^*)=-\\lambda\\sum_{t=1}^N(1+R^*)^{t-1}/(1+r)^t and four regimes across R_{crit}=r+\\lambda(r-g_T) for N>=2. For N>=2,r<R^*<R_{crit}, v(g)=P has one root at peak P=v(g_{peak}), two for (1+R^*)/(1+r)<P<v(g_{peak}) (both dilutive above v(R^*)), one for P<=(1+R^*)/(1+r). At g=g_T for c_0,c_A,c_B>=\\underline{c}, the difference between P/TBV and the opening-proxy ROTCE Gordon multiple is ((c_0-\\underline{c})/c_0)(r-r_0)/(r-g_T). For R_A^*,R_B^*>max(0,g_T), P/TBV ranks B>A but opening-proxy ROTCE B<A exactly when c_B>c_A,max(0,g_T,r+(c_B/c_A)(R_A^*-r))<R_B^*<r_0+(c_B/c_A)(R_A^*-r_0). Lean 4 checks 12 of 12 compared results. Companion result page: https://mathdiscoveries.org/results/capital-constrained-bank-pbv"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["q-fin.MF", "q-fin.GN", "math.OC"]
+  msc2020: ["91G40", "91G50", "90C05", "90C39"]
+
+sources:
+  - title: "Capital-Constrained Bank Equity Valuation: Exact Hoarding-Horizon Bellman Ladders, Growth-Kink Phase Diagrams, and ROTCE Ranking Inversion"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/capital-constrained-bank-pbv"
+    type: paper
+    location: "https://mathdiscoveries.org/results/capital-constrained-bank-pbv"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion write-up and archive. Covers all 12 compared results (6 main theorems, 4 propositions, and 2 corollaries; 12 of 12 compared declarations) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Does a leverage ratio requirement increase bank stability?"
+    authors:
+      - "Ilkka Kiema"
+      - "Esa Jokivuolle"
+    id: "https://doi.org/10.1016/j.jbankfin.2013.11.009"
+    type: paper
+    location: "https://doi.org/10.1016/j.jbankfin.2013.11.009"
+    relationship: background
+    note: "Journal of Banking & Finance 39 (2014), 240-254; Crossref record and abstract inspected, paywalled full text unread. Analyzes the interaction between Basel III risk-weighted capital and leverage-ratio requirements and portfolio shifts toward the leverage-ratio boundary. Our dual-constraint valuation analysis explicitly credits the established Basel III critical average risk weight (CARW = l_bar / c_bar) threshold to prior literature and derives an exact affine-ROA return-on-required-capital slope jump and fixed-g_T steady-state P/TBV domain characterization on top of it."
+  - title: "Calibrating the leverage ratio"
+    authors:
+      - "Ingo Fender"
+      - "Ulf Lewrick"
+    id: "https://www.bis.org/publ/qtrpdf/r_qt1512f.htm"
+    type: paper
+    location: "https://www.bis.org/publ/qtrpdf/r_qt1512f.htm"
+    relationship: background
+    note: "BIS Quarterly Review (December 2015), 43-58 (OpenAlex W2289806873); official BIS publication page, OpenAlex record, and Scholar snippet inspected, full PDF unread. Primary prior-art calibration of the Basel III leverage ratio and critical average risk weight (CARW) threshold credited directly in Proposition 10."
+  - title: "Leverage Ratio and its Impact on the Resilience of the Banking Sector and Efficiency of Macroprudential Policy"
+    authors:
+      - "Lukáš Pfeifer"
+      - "Libor Holub"
+      - "Zdeněk Pikhart"
+      - "Martin Hodula"
+    id: "https://journal.fsv.cuni.cz/mag/article/show/id/1388"
+    type: paper
+    location: "https://journal.fsv.cuni.cz/mag/article/show/id/1388"
+    relationship: background
+    note: "Czech Journal of Economics and Finance (Finance a úvěr) 67(4) (2017), 277-299 (OpenAlex W2759006636); official FSV Charles University journal page, OpenAlex record, and Scholar snippet inspected, full text unread. Primary prior-art definition and analysis of the Basel III critical average risk weight (CARW) threshold credited directly in Proposition 10."
+  - title: "Leverage Ratio and its Potential For Enhancing the Effectiveness of Capital Regulation"
+    authors:
+      - "Lukáš Pfeifer"
+      - "Zdeněk Pikhart"
+    id: "https://doi.org/10.2478/jcbtp-2019-0017"
+    type: paper
+    location: "https://doi.org/10.2478/jcbtp-2019-0017"
+    relationship: background
+    note: "Journal of Central Banking Theory and Practice 8(2) (2019), 129-146; open-access journal full PDF inspected (Sec. 1 fn. 6 p. 134, Table 1 pp. 134-135) plus Crossref record. Directly defines CARW as the average risk weight where capital and leverage requirements bind equally, credited as prior art in Proposition 10."
+  - title: "The leverage ratio, risk-taking and bank stability"
+    authors:
+      - "Jonathan Acosta-Smith"
+      - "Michael Grill"
+      - "Jan Hannes Lang"
+    id: "https://doi.org/10.1016/j.jfs.2020.100833"
+    type: paper
+    location: "https://doi.org/10.1016/j.jfs.2020.100833"
+    relationship: background
+    note: "Journal of Financial Stability 74 (2024), 100833; Crossref record and abstract inspected, paywalled full text unread. Examines Basel III leverage-ratio constraints and bank risk-shifting around the critical risk-weight threshold."
+  - title: "Solutions for Cash-Balance and Simple Dynamic-Portfolio Problems"
+    authors:
+      - "Gary D. Eppen"
+      - "Eugene F. Fama"
+    id: "https://doi.org/10.1086/295050"
+    type: paper
+    location: "https://doi.org/10.1086/295050"
+    relationship: background
+    note: "The Journal of Business 41(1) (1968), 94-112; Crossref record inspected, paywalled full text unread. Studies stochastic multi-period cash-balance and dynamic portfolio control with proportional transaction costs via dynamic programming and linear programming."
+  - title: "Cash Balance and Simple Dynamic Portfolio Problems with Proportional Costs"
+    authors:
+      - "Gary D. Eppen"
+      - "Eugene F. Fama"
+    id: "https://doi.org/10.2307/2525547"
+    type: paper
+    location: "https://doi.org/10.2307/2525547"
+    relationship: background
+    note: "International Economic Review 10(2) (1969), 119-133 (Zbl 0212.24904); Crossref and zbMATH records inspected, paywalled full text unread. Studies stochastic multi-period cash-balance control with proportional transaction costs yielding two-barrier rules."
+  - title: "Three Asset Cash Balance and Dynamic Portfolio Problems"
+    authors:
+      - "Gary D. Eppen"
+      - "Eugene F. Fama"
+    id: "https://doi.org/10.1287/mnsc.17.5.311"
+    type: paper
+    location: "https://doi.org/10.1287/mnsc.17.5.311"
+    relationship: background
+    note: "Management Science 17(5) (1971), 311-319 (Zbl 0213.46003); Crossref and zbMATH records inspected, paywalled full text unread. Extends stochastic cash-balance dynamic portfolio control to a three-asset setting."
+  - title: "Optimal Bank Capital with Costly Recapitalization"
+    authors:
+      - "Samu Peura"
+      - "Jussi Keppo"
+    id: "https://doi.org/10.1086/503660"
+    type: paper
+    location: "https://doi.org/10.1086/503660"
+    relationship: background
+    note: "The Journal of Business 79(4) (2006), 2163-2201; Crossref record and abstract inspected, paywalled full text unread. Continuous-time stochastic bank capital buffer optimization under recapitalization delay and issuance costs."
+  - title: "Optimal dividend and issuance of equity policies in the presence of proportional costs"
+    authors:
+      - "Arne Løkka"
+      - "Mihail Zervos"
+    id: "https://doi.org/10.1016/j.insmatheco.2007.10.013"
+    type: paper
+    location: "https://doi.org/10.1016/j.insmatheco.2007.10.013"
+    relationship: background
+    note: "Insurance: Mathematics and Economics 42(3) (2008), 954-961 (Zbl 1141.91528); Crossref and zbMATH abstract inspected, paywalled full text unread. Continuous-time Brownian singular control for optimal dividends and proportional-cost equity issuance."
+  - title: "Optimal dividend strategies in discrete risk model with capital injections"
+    authors:
+      - "Yidong Wu"
+      - "Junyi Guo"
+      - "Lian Tang"
+    id: "https://doi.org/10.1002/asmb.871"
+    type: paper
+    location: "https://doi.org/10.1002/asmb.871"
+    relationship: background
+    note: "Applied Stochastic Models in Business and Industry 27(5) (2011), 557-566; Crossref record inspected, paywalled full text unread. Discrete-time stochastic actuarial dividend and capital-injection model."
+  - title: "A Unified Theory of Tobin's q, Corporate Investment, Financing, and Risk Management"
+    authors:
+      - "Patrick Bolton"
+      - "Hui Chen"
+      - "Neng Wang"
+    id: "https://doi.org/10.1111/j.1540-6261.2011.01681.x"
+    type: paper
+    location: "https://doi.org/10.1111/j.1540-6261.2011.01681.x"
+    relationship: background
+    note: "The Journal of Finance 66(5) (2011), 1545-1578; Crossref record and abstract inspected, paywalled full text unread. Continuous-time stochastic corporate liquidity and marginal value of cash under external financing costs."
+  - title: "Free Cash Flow, Issuance Costs, and Stock Prices"
+    authors:
+      - "Jean-Paul Décamps"
+      - "Thomas Mariotti"
+      - "Jean-Charles Rochet"
+      - "Stéphane Villeneuve"
+    id: "https://doi.org/10.1111/j.1540-6261.2011.01680.x"
+    type: paper
+    location: "https://doi.org/10.1111/j.1540-6261.2011.01680.x"
+    relationship: background
+    note: "The Journal of Finance 66(5) (2011), 1501-1544; Crossref record and abstract inspected, paywalled full text unread. Continuous-time cash-flow valuation with costly equity issuance and smooth concave marginal value of liquidity."
+  - title: "Market frictions and corporate finance: an overview paper"
+    authors:
+      - "Santiago Moreno-Bromberg"
+      - "Jean-Charles Rochet"
+    id: "https://doi.org/10.1007/s11579-014-0121-5"
+    type: paper
+    location: "https://doi.org/10.1007/s11579-014-0121-5"
+    relationship: background
+    note: "Mathematics and Financial Economics 8(4) (2014), 355-381 (Zbl 1310.91141); Crossref and zbMATH summary inspected, paywalled full text unread. Surveys continuous-time diffusion corporate-finance models."
+  - title: "Discrete Dividend Payments in Continuous Time"
+    authors:
+      - "Jussi Keppo"
+      - "A. Max Reppen"
+      - "H. Mete Soner"
+    id: "https://doi.org/10.1287/moor.2020.1081"
+    type: paper
+    location: "https://doi.org/10.1287/moor.2020.1081"
+    relationship: background
+    note: "Mathematics of Operations Research 46(3) (2021), 895-911 (Zbl 1471.91106; arXiv:1805.05077); open-access arXiv v2 full PDF inspected (Secs. 2-4, Thms. 3.3, 3.4, 3.6, 4.2) plus Crossref and zbMATH records. Infinite-horizon Brownian cash-reserve model with periodic discrete dividend dates and continuous equity issuance until ruin."
+  - title: "The Marginal Value of Cash: Corporate Savings, Investment, and Financing"
+    authors:
+      - "Patrick Bolton"
+      - "Hui Chen"
+      - "Neng Wang"
+    id: "https://doi.org/10.1146/annurev-financial-111021-103759"
+    type: paper
+    location: "https://doi.org/10.1146/annurev-financial-111021-103759"
+    relationship: background
+    note: "Annual Review of Financial Economics 16 (2024), 295-324; Crossref record and abstract inspected, paywalled full text unread. Surveys continuous-time corporate liquidity and marginal value of cash."
+  - title: "Tractable bank capital structure: optimal control under Basel III constraints"
+    authors:
+      - "Erhan Bayraktar"
+      - "Etienne Chevalier"
+      - "Vathana Ly Vath"
+      - "Yuqiong Wang"
+    id: "https://arxiv.org/abs/2603.14557"
+    type: paper
+    location: "https://arxiv.org/abs/2603.14557"
+    relationship: background
+    note: "arXiv:2603.14557 (2026); open-access arXiv v2 full PDF inspected (Sec. 2 Prop. 2.1; Sec. 3 Props. 3.2-3.3, Thm. 3.1). Continuous-time stochastic singular-impulse control in asset-to-deposit ratio Y_t = X_t/L_t under Basel III solvency and LCR constraints."
+  - title: "Dividends, Earnings, and Stock Prices"
+    authors:
+      - "M. J. Gordon"
+    id: "https://doi.org/10.2307/1927792"
+    type: paper
+    location: "https://doi.org/10.2307/1927792"
+    relationship: background
+    note: "The Review of Economics and Statistics 41(2) (1959), 99-105; Crossref record inspected, standard reference. Constant-growth dividend capitalization model underlying the terminal multiple and opening-proxy Gordon benchmark."
+  - title: "Valuation and Clean Surplus Accounting for Operating and Financial Activities"
+    authors:
+      - "Gerald A. Feltham"
+      - "James A. Ohlson"
+    id: "https://doi.org/10.1111/j.1911-3846.1995.tb00462.x"
+    type: paper
+    location: "https://doi.org/10.1111/j.1911-3846.1995.tb00462.x"
+    relationship: background
+    note: "Contemporary Accounting Research 11(2) (1995), 689-731; Crossref record inspected, paywalled full text unread. Clean-surplus accounting link between operating versus financial assets and book-equity valuation."
+  - title: "Valuation in Banking: Issues and Models"
+    authors:
+      - "Federico Beltrame"
+      - "Daniele Previtali"
+    id: "https://doi.org/10.1057/978-1-137-56142-8_2"
+    type: book
+    location: "https://doi.org/10.1057/978-1-137-56142-8_2"
+    relationship: background
+    note: "In Valuing Banks: A New Corporate Finance Approach, Palgrave Macmillan (2016), 7-40; Crossref record and chapter summary inspected, paywalled chapter unread. Discusses excess-capital adjustments and ROE limitations in bank price-to-book valuation conceptually."
+  - title: "Usability of Bank Capital Buffers: The Role of Market Expectations"
+    authors:
+      - "José Abad"
+      - "Antonio Garcia Pascual"
+    id: "https://doi.org/10.5089/9781616358938.001"
+    type: paper
+    location: "https://doi.org/10.5089/9781616358938.001"
+    relationship: background
+    note: "IMF Working Papers 2022/072 (2022); Crossref record and abstract inspected, full PDF unread. Numerical bank valuation model linking CET1 buffer usability to market price-to-book expectations."
+  - title: "Technical Note: Solving Linear Cost Dynamic Lot-Sizing Problems in O(n log n) Time"
+    authors:
+      - "Ravindra K. Ahuja"
+      - "Dorit S. Hochbaum"
+    id: "https://doi.org/10.1287/opre.1070.0508"
+    type: paper
+    location: "https://doi.org/10.1287/opre.1070.0508"
+    relationship: background
+    note: "Operations Research 56(1) (2008), 255-261; Crossref record inspected, paywalled full text unread. Deterministic linear-cost dynamic lot-sizing context after discounting carry-adjusted headroom by (1+r_0)^t."
+  - title: "Polyhedral functions and multiparametric linear programming"
+    authors:
+      - "M. Schechter"
+    id: "https://doi.org/10.1007/BF00939219"
+    type: paper
+    location: "https://doi.org/10.1007/BF00939219"
+    relationship: background
+    note: "Journal of Optimization Theory and Applications 53(2) (1987), 269-280; Crossref record inspected, paywalled full text unread. General multiparametric linear-programming context for polyhedral piecewise-linear value functions."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 formalization (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Covers all 12 compared results (6 main theorems, 4 propositions, and 2 corollaries; 12 of 12 compared declarations) of the companion write-up."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems operated by the author"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems operated by the author"
+  notes: "In addition to mechanical kernel checking via lake build and CapitalConstrainedBankPbv/Verify.lean (65 explicitly listed declarations, excluding the 73 Sanity.lean declarations; zero sorry in Solution.lean and the proved library, zero native_decide, standard axioms only, while Challenge.lean holds the 12 intentional Palomar Comparator sorry placeholders and Comparator verification runs after submission), an automated statement-fidelity assessment documented in CapitalConstrainedBankPbv/fidelity.json examined all 31 specification definitions, all 12 compared Lean theorem statements, all 11 hypothesis-satisfiability witnesses plus 62 definition checks in CapitalConstrainedBankPbv/Sanity.lean, and all 58 merged static/kernel footgun flags by mapping each formal declaration against the informal mathematical statements of the companion archive (https://mathdiscoveries.org/results/capital-constrained-bank-pbv; internal auditor session entries and raw verdicts are omitted from this archive). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CapitalConstrainedBankPbv"
+  theorems:
+    - name: "headroom_reduction_and_homogeneity"
+      informal: "Proposition 1 (Headroom reduction and positive homogeneity): raw CET1 feasibility is equivalent to the linear headroom balance system; the feasible set is non-empty, optValue is attained (IsGreatest), positively homogeneous of degree 1 in (K_0, A_0), and for K_0 > 0 the P/TBV ratio depends on (K_0, A_0) only through c_0 = K_0 / A_0."
+    - name: "weak_duality_and_complementary_slackness"
+      informal: "Proposition 2 (Weak-duality shadow-price invariant and complementary slackness): for any integer N >= 0 and real parameters with -1 < r, any feasible plan (H, d, e), and any real sequence q, dualBound - planValue equals the exact 4-sum telescoping gap (with the shared terminal offset V_core cancelling identically, totalized to 0 if cBar = 0 or r = g_T); whenever q is dual-feasible, the gap is non-negative (planValue <= dualBound) with equality if and only if every slack term vanishes."
+    - name: "self_funding_regime"
+      informal: "Proposition 3 (Self-funding regime, g <= R*): characterizes the optimal zero-hoarding plan, exact uniqueness up to the terminal split d_N + H_N = b_N (collapsing to d_N = H_N = 0 when g = R*), exact 2-piece concave value function cBar*A_0*v_-(g) + (b_0 if b_0 >= 0 else (1+lambda)*b_0), polynomial identity for v_-(g), and derivatives 1+lambda left / 1 right of cBar*A_0."
+    - name: "hoarding_horizon_phase_transition"
+      informal: "Theorem 4 (Exact discrete hoarding-horizon phase transition, g > R*): characterizes k* (ordered-field power max and exact ceil-log formula), strict monotonicity of knots H^{(k)}, optimal hoarding-and-burn plans across deficit (b_0 < 0), partial ([H^{(m)}, H^{(m+1)}), m < k*), and capped (b_0 >= H^{(k*)}) regimes, strict uniqueness, and in the boundary tie (b_0 > H^{(k*)}, k* < N, mu_{k*+1} = 1) strict nondegeneracy H^{(k*)} < min(b_0, H^{(k*+1)}) and full feasibility-and-optimality equivalence over H_0 in [H^{(k*)}, min(b_0, H^{(k*+1)})]."
+    - name: "bellman_envelope_and_shadow_ladder"
+      informal: "Theorem 5 (Exact (k*+2)-piece concave Bellman value function and geometric shadow-price ladder): for g > R*, optValue equals V_core + min_{m <= k*+1} Phi_m(K_0 - cBar*A_0), is continuous and concave on R, has strictly decreasing slopes 1+lambda = mu_0 > ... > mu_{k*} > 1, agrees with each affine piece on its interior segment, and has strict left/right slope jumps and non-differentiability at all k*+1 knots."
+    - name: "hoarding_horizon_monotonicity_and_shadow_premium"
+      informal: "Corollary 6 (Monotonicity of hoarding horizon and strict above-par shadow premium): k* is non-decreasing in lambda, r_0, N and non-increasing in r; k* >= 1 if and only if mu_1 > 1 if and only if lambda > (r - r_0)/(1 + r_0); and when g > R* and k* >= 1, every dollar of CET1 headroom below H^{(k*)} carries marginal value strictly above par (> 1) despite r_0 < r."
+    - name: "growth_kink_slope_discontinuity"
+      informal: "Theorem 7 (Exact growth-kink slope discontinuity at g = R*): for a zero-headroom bank (K_0 = cBar*A_0), justified P/TBV v(g) equals v_-(g) on (-1, R*] and v_+(g) on [R*, inf), is continuous on (-1, inf) and C^inf away from R*, and has exact negative derivative jump -lambda * sum_{t=1}^N (1 + R*)^{t-1}/(1 + r)^t < 0 at g = R*."
+    - name: "growth_kink_four_regime_phase_diagram"
+      informal: "Theorem 8 (Exact four-regime growth-kink phase diagram): with R_crit = r + lambda*(r - g_T), classifies v(g) for N >= 2 across Regimes (i) R* < r and flat-left R* = r, (ii) kink-peak r < R* < R_crit with v_+'(R*) <= 0, (iii) smooth-peak r < R* < R_crit with v_+'(R*) > 0 via the unique root of Q(x) = 0, and (iv) monotone R* >= R_crit; proves non-emptiness of all four regimes for every N >= 2; and characterizes the N = 1 boundary."
+    - name: "reverse_ptbv_two_branch_noninjectivity"
+      informal: "Theorem 9 (Two-branch reverse P/TBV non-injectivity): for N >= 2 and r < R* < R_crit, characterizes the exact 0/1/2/1 preimage count of {g > -1 : v(g) = P} across v_min^- = (1 + R*)/(1 + r) and v(g_peak), distinguishes the Regime (ii) self-funding/dilutive split from the Regime (iii) two-dilutive-root band (v(R*), v(g_peak)), and gives exact two-root inversion on the price interval [v(0), v(g_peak)) for non-negative growth g >= 0."
+    - name: "dual_constraint_risk_density_valuation_kink"
+      informal: "Proposition 10 (Stylized shared-capital dual-constraint CET1 and SLR risk-density valuation kink): building on the Basel III critical average risk weight (CARW) threshold w* = lBar/cBar under a shared-capital total-assets proxy max(cBar*w, lBar)*L and affine ROA a_0 + a_1*w (L, cBar, lBar, a_0, a_1 > 0), proves R_req(w) peaks uniquely at w*, is strictly convex on [w*, inf), has exact slope jump -R_req(w*)/w* < 0, and for fixed r > 0 and -1 < g_T < min(r, R_req(w*)) maximizes steady-state P/TBV on the open interval Omega(g_T) with Omega(g_T) = (0, inf) if and only if g_T <= min(a_0/lBar, a_1/cBar)."
+    - name: "rotce_distortion_and_ranking_inversion_cone"
+      informal: "Theorem 11 (Exact opening-proxy ROTCE valuation distortion and ranking-inversion cone): here ROTCE_0 = (cBar*R* + r_0*(c_0 - cBar))/c_0 is the opening pre-payout ROTCE proxy, which credits carry r_0 on opening excess capital before its immediate distribution, so the result does not claim an inversion of observed period-average reported returns; proves that naive Gordon valuation M_naive on this proxy understates true P/TBV M_true by ((c_0 - cBar)/c_0)*((r - r_0)/(r - g_T)) whenever c_0 > cBar, and proves that Bank B beats Bank A on M_true while losing on the opening pre-payout ROTCE proxy ROTCE_0 (equivalently M_naive) if and only if c_B > c_A and R_B* in (max(0, g_T, L), U_B), with full width (c_B/c_A - 1)*(r - r_0) if and only if L >= max(0, g_T)."
+    - name: "charge_off_shock_amplification"
+      informal: "Corollary 12 (Charge-off shock amplification and pre-floor buffer cliff): proves that shock loss L(xi) = V(K_0) - V(K_0 - xi*A_0) is continuous, convex, and strictly increasing on xi >= 0 with L(0) = 0, gives the exact marginal loss ladder L'(xi)/A_0 at every real xi off the finitely many kink points, and proves that for xi > 0 the average amplification Lambda(xi) = L(xi)/(xi*A_0) is non-decreasing, lies in [1, 1+lambda], satisfies the exact endpoint criteria Lambda(xi) = 1 iff c_0 - xi >= cBar + J/A_0 and Lambda(xi) = 1+lambda iff c_0 <= cBar, and exhibits strict pre-floor amplification 1 < Lambda(xi) whenever 0 <= h_0 - xi < J/A_0, g > R*, and k* >= 1."
