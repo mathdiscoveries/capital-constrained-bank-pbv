@@ -780,7 +780,7 @@
       "path": "formalization.yaml",
       "source_sha256": "1b43d776fd6836195ad5300f9edc441cadaf056f7f1f2e861885824012fce847",
       "source_lines": 301,
-      "reader_sha256": "967a0e0dfe96e6f679f6d06d03b390c1ec9db6c5ac128d975bffb2264c38e03d",
+      "reader_sha256": "4ce0bfdface7458d4f2a80d4105cf942f170cc906fce3d697a360e32cd727f8d",
       "reader_lines": 301,
       "summary": "standalone reader metadata export"
     }
