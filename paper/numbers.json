@@ -1,0 +1,1078 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "witness_kstar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_mu2_tie",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_H1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_H2_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_tie_exact_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_stmt_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_phys_lines",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness_H2_match",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "primal_dual_grid_all_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_split_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_feas_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_opt_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_feas_1/3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_opt_1/3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_feas_1/2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_opt_1/2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_feas_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tie_family_opt_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bm_kstar_eq_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bm_pieces_eq_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bm_mu3_gt_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bm_mu4_lt_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bm_lam_thresh",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_lam_boundary_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_ii_strict_band",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_ii_strict_sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_ii_boundary_band",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_ii_boundary_sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_iii_smooth_band",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n2_iii_smooth_sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_R_crit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_ii_jump_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_ii_kink_peak",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iii_jump_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iii_smooth_peak_cond",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iii_gpk_bracket",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iii_vpk_tight",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iii_ordering",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rev_Pmix_band",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rev_Pmix_roots",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rev_Pdil_band",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rev_Pdil_both_dilutive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iv_above_Rcrit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ph_iv_dvp_pos",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "carw_wstar",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "carw_peak",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "carw_jump",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "carw_local_domain_witness",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t11_cone_membership",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t11_inversion_holds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t11_bias_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t11_grid_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t11_clip_example",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_bounds_1/200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_sf_bounds_1/200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_bounds_3/200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_sf_bounds_3/200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_bounds_1/40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_sf_bounds_1/40",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_prefloor_strict_amp",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_bounds_7/200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_sf_bounds_7/200",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_at_floor_amp",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_bounds_1/20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_sf_bounds_1/20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_buf_bps_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_post_ex_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shock_sf_ex_par",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "bm_N",
+      "note": "input_param: benchmark horizon N",
+      "raw": "6"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "ladder_rows": "$0$ & $(-\\infty,\\, 0)$ & $5/4$ & $1.2500$ & Issue at $t=0$ \\\\\n$1$ & $(H^{(0)},\\, H^{(1)}) \\subset [0.00,\\, 0.78]$ & $103/88$ & $[1.1704,\\, 1.1705]$ & Hoard; issue $t=1$ \\\\\n$2$ & $(H^{(1)},\\, H^{(2)}) \\subset [0.77,\\, 1.69]$ & $10609/9680$ & $[1.0959,\\, 1.0960]$ & Hoard; issue $t=2$ \\\\\n$3$ & $(H^{(2)},\\, H^{(3)}) \\subset [1.68,\\, 2.74]$ & $1092727/1064800$ & $[1.0262,\\, 1.0263]$ & Hoard; issue $t=3$ \\\\\n$4$ & $(H^{(3)},\\, \\infty)$ ($H^{(3)} \\ge 2.73$) & $1$ & $1.0000$ & Hoard $H^{(3)}$; pay excess \\\\",
+    "shock_rows": "$0.50\\%$ & $13.00\\%$ & $1.0000$ & $1.0000$ \\\\\n$1.50\\%$ & $12.00\\%$ & $1.0000$ & $[1.0128,\\, 1.0129]$ \\\\\n$2.50\\%$ & $11.00\\%$ & $1.0000$ & $[1.0372,\\, 1.0373]$ \\\\\n$3.50\\%$ & $10.00\\%$ & $1.0000$ & $[1.0705,\\, 1.0706]$ \\\\\n$5.00\\%$ & $8.50\\%$ & $1.0750$ & $[1.1243,\\, 1.1244]$ \\\\"
+  },
+  "values": {
+    "bm_H3_hi": {
+      "auxiliary": false,
+      "key": "bm_H3_hi",
+      "note": "benchmark hoarding cap H^(3) upper bound",
+      "ratio": null,
+      "raw": "2.7359",
+      "tex": "2.7359",
+      "word": null
+    },
+    "bm_H3_lo": {
+      "auxiliary": false,
+      "key": "bm_H3_lo",
+      "note": "benchmark hoarding cap H^(3) lower bound",
+      "ratio": null,
+      "raw": "2.7358",
+      "tex": "2.7358",
+      "word": null
+    },
+    "bm_N": {
+      "auxiliary": false,
+      "key": "bm_N",
+      "note": "input_param: benchmark horizon N",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "bm_ks": {
+      "auxiliary": false,
+      "key": "bm_ks",
+      "note": "benchmark hoarding horizon k*",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "bm_lam_thresh": {
+      "auxiliary": false,
+      "key": "bm_lam_thresh",
+      "note": "exact hoarding threshold (r-r0)/(1+r0)",
+      "ratio": null,
+      "raw": "7/103",
+      "tex": "7/103",
+      "word": null
+    },
+    "bm_lam_thresh_hi": {
+      "auxiliary": false,
+      "key": "bm_lam_thresh_hi",
+      "note": "threshold percent upper bound",
+      "ratio": null,
+      "raw": "6.80",
+      "tex": "6.80",
+      "word": null
+    },
+    "bm_lam_thresh_lo": {
+      "auxiliary": false,
+      "key": "bm_lam_thresh_lo",
+      "note": "threshold percent lower bound",
+      "ratio": null,
+      "raw": "6.79",
+      "tex": "6.79",
+      "word": null
+    },
+    "bm_mu0": {
+      "auxiliary": false,
+      "key": "bm_mu0",
+      "note": "benchmark slope mu_0",
+      "ratio": null,
+      "raw": "5/4",
+      "tex": "5/4",
+      "word": null
+    },
+    "bm_mu1": {
+      "auxiliary": false,
+      "key": "bm_mu1",
+      "note": "benchmark slope mu_1",
+      "ratio": null,
+      "raw": "103/88",
+      "tex": "103/88",
+      "word": null
+    },
+    "bm_mu3_hi": {
+      "auxiliary": false,
+      "key": "bm_mu3_hi",
+      "note": "benchmark mu_3 upper 4-dec bound",
+      "ratio": null,
+      "raw": "1.0263",
+      "tex": "1.0263",
+      "word": null
+    },
+    "bm_mu3_lo": {
+      "auxiliary": false,
+      "key": "bm_mu3_lo",
+      "note": "benchmark mu_3 lower 4-dec bound",
+      "ratio": null,
+      "raw": "1.0262",
+      "tex": "1.0262",
+      "word": null
+    },
+    "bm_mu4_hi": {
+      "auxiliary": false,
+      "key": "bm_mu4_hi",
+      "note": "benchmark mu_4 upper 4-dec bound",
+      "ratio": null,
+      "raw": "0.9610",
+      "tex": "0.9610",
+      "word": null
+    },
+    "bm_mu4_lo": {
+      "auxiliary": false,
+      "key": "bm_mu4_lo",
+      "note": "benchmark mu_4 lower 4-dec bound",
+      "ratio": null,
+      "raw": "0.9609",
+      "tex": "0.9609",
+      "word": null
+    },
+    "bm_pieces": {
+      "auxiliary": false,
+      "key": "bm_pieces",
+      "note": "benchmark Bellman affine piece count k*+2",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "carw_jump_pct": {
+      "auxiliary": false,
+      "key": "carw_jump_pct",
+      "note": "exact slope jump -R_req(w*)/w*",
+      "ratio": null,
+      "raw": "-48.00",
+      "tex": "-48.00\\%",
+      "word": null
+    },
+    "carw_peak_pct": {
+      "auxiliary": false,
+      "key": "carw_peak_pct",
+      "note": "peak R_req(w*)",
+      "ratio": null,
+      "raw": "24.00",
+      "tex": "24.00\\%",
+      "word": null
+    },
+    "carw_tail0_pct": {
+      "auxiliary": false,
+      "key": "carw_tail0_pct",
+      "note": "low-risk tail limit a0/l_bar",
+      "ratio": null,
+      "raw": "8.00",
+      "tex": "8.00\\%",
+      "word": null
+    },
+    "carw_tailinf_pct": {
+      "auxiliary": false,
+      "key": "carw_tailinf_pct",
+      "note": "high-risk tail limit a1/c_bar",
+      "ratio": null,
+      "raw": "16.00",
+      "tex": "16.00\\%",
+      "word": null
+    },
+    "carw_witness_hi": {
+      "auxiliary": false,
+      "key": "carw_witness_hi",
+      "note": "Omega(3/2) upper endpoint",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": null
+    },
+    "carw_witness_lo": {
+      "auxiliary": false,
+      "key": "carw_witness_lo",
+      "note": "Omega(3/2) lower endpoint",
+      "ratio": null,
+      "raw": "1/2",
+      "tex": "1/2",
+      "word": null
+    },
+    "carw_wstar_pct": {
+      "auxiliary": false,
+      "key": "carw_wstar_pct",
+      "note": "Basel III CARW w* = l_bar / c_bar",
+      "ratio": null,
+      "raw": "50.00",
+      "tex": "50.00\\%",
+      "word": null
+    },
+    "grid_deficit_models": {
+      "auxiliary": false,
+      "key": "grid_deficit_models",
+      "note": "deficit-growth (g > R*) min-affine Bellman comparisons in the grid",
+      "ratio": null,
+      "raw": "150",
+      "tex": "150",
+      "word": "one hundred fifty"
+    },
+    "grid_models": {
+      "auxiliary": false,
+      "key": "grid_models",
+      "note": "exact rational models checked for T1-T5",
+      "ratio": null,
+      "raw": "375",
+      "tex": "375",
+      "word": "three hundred seventy-five"
+    },
+    "grid_sf_models": {
+      "auxiliary": false,
+      "key": "grid_sf_models",
+      "note": "self-funding (g <= R*) value comparisons in the grid",
+      "ratio": null,
+      "raw": "225",
+      "tex": "225",
+      "word": "two hundred twenty-five"
+    },
+    "n2_lam_boundary": {
+      "auxiliary": false,
+      "key": "n2_lam_boundary",
+      "note": "exact N=2 Regime (ii)/(iii) boundary lambda derived from dv_plus(R*)=0",
+      "ratio": null,
+      "raw": "116/1105",
+      "tex": "116/1105",
+      "word": null
+    },
+    "n2_lam_iii": {
+      "auxiliary": false,
+      "key": "n2_lam_iii",
+      "note": "exact N=2 Regime (iii) witness lambda",
+      "ratio": null,
+      "raw": "127/1215",
+      "tex": "127/1215",
+      "word": null
+    },
+    "ph_R_crit_pct": {
+      "auxiliary": false,
+      "key": "ph_R_crit_pct",
+      "note": "exact R_crit = 12.45% in N=10 phase diagram",
+      "ratio": null,
+      "raw": "12.45",
+      "tex": "12.45\\%",
+      "word": null
+    },
+    "ph_ii_jump_hi": {
+      "auxiliary": false,
+      "key": "ph_ii_jump_hi",
+      "note": "Regime (ii) slope jump upper bound",
+      "ratio": null,
+      "raw": "-3.3151",
+      "tex": "-3.3151",
+      "word": null
+    },
+    "ph_ii_jump_lo": {
+      "auxiliary": false,
+      "key": "ph_ii_jump_lo",
+      "note": "Regime (ii) slope jump lower bound",
+      "ratio": null,
+      "raw": "-3.3152",
+      "tex": "-3.3152",
+      "word": null
+    },
+    "ph_ii_vpk_hi": {
+      "auxiliary": false,
+      "key": "ph_ii_vpk_hi",
+      "note": "Regime (ii) peak v(11%) upper bound",
+      "ratio": null,
+      "raw": "1.2512",
+      "tex": "1.2512",
+      "word": null
+    },
+    "ph_ii_vpk_lo": {
+      "auxiliary": false,
+      "key": "ph_ii_vpk_lo",
+      "note": "Regime (ii) peak v(11%) lower bound",
+      "ratio": null,
+      "raw": "1.2511",
+      "tex": "1.2511",
+      "word": null
+    },
+    "ph_iii_gpk_hi": {
+      "auxiliary": false,
+      "key": "ph_iii_gpk_hi",
+      "note": "Regime (iii) g_peak upper pct bound",
+      "ratio": null,
+      "raw": "29.64",
+      "tex": "29.64\\%",
+      "word": null
+    },
+    "ph_iii_gpk_lo": {
+      "auxiliary": false,
+      "key": "ph_iii_gpk_lo",
+      "note": "Regime (iii) g_peak lower pct bound",
+      "ratio": null,
+      "raw": "29.63",
+      "tex": "29.63\\%",
+      "word": null
+    },
+    "ph_iii_v0_hi": {
+      "auxiliary": false,
+      "key": "ph_iii_v0_hi",
+      "note": "v(0) upper bound in Regime (iii)",
+      "ratio": null,
+      "raw": "1.2331",
+      "tex": "1.2331",
+      "word": null
+    },
+    "ph_iii_v0_lo": {
+      "auxiliary": false,
+      "key": "ph_iii_v0_lo",
+      "note": "v(0) lower bound in Regime (iii)",
+      "ratio": null,
+      "raw": "1.2330",
+      "tex": "1.2330",
+      "word": null
+    },
+    "ph_iii_vRs_hi": {
+      "auxiliary": false,
+      "key": "ph_iii_vRs_hi",
+      "note": "v(R*) upper bound in Regime (iii)",
+      "ratio": null,
+      "raw": "1.5396",
+      "tex": "1.5396",
+      "word": null
+    },
+    "ph_iii_vRs_lo": {
+      "auxiliary": false,
+      "key": "ph_iii_vRs_lo",
+      "note": "v(R*) lower bound in Regime (iii)",
+      "ratio": null,
+      "raw": "1.5395",
+      "tex": "1.5395",
+      "word": null
+    },
+    "ph_iii_vmin": {
+      "auxiliary": false,
+      "key": "ph_iii_vmin",
+      "note": "v_min^- = (1+R*)/(1+r) at R*=12%",
+      "ratio": null,
+      "raw": "56/55",
+      "tex": "56/55",
+      "word": null
+    },
+    "ph_iii_vmin_hi": {
+      "auxiliary": false,
+      "key": "ph_iii_vmin_hi",
+      "note": "v_min^- upper bound",
+      "ratio": null,
+      "raw": "1.0182",
+      "tex": "1.0182",
+      "word": null
+    },
+    "ph_iii_vmin_lo": {
+      "auxiliary": false,
+      "key": "ph_iii_vmin_lo",
+      "note": "v_min^- lower bound",
+      "ratio": null,
+      "raw": "1.0181",
+      "tex": "1.0181",
+      "word": null
+    },
+    "ph_iii_vpk_hi": {
+      "auxiliary": false,
+      "key": "ph_iii_vpk_hi",
+      "note": "v(g_peak) upper bound in Regime (iii)",
+      "ratio": null,
+      "raw": "1.5909",
+      "tex": "1.5909",
+      "word": null
+    },
+    "ph_iii_vpk_lo": {
+      "auxiliary": false,
+      "key": "ph_iii_vpk_lo",
+      "note": "v(g_peak) lower bound in Regime (iii)",
+      "ratio": null,
+      "raw": "1.5908",
+      "tex": "1.5908",
+      "word": null
+    },
+    "rev_Pdil": {
+      "auxiliary": false,
+      "key": "rev_Pdil",
+      "note": "two-dilutive-root target multiple P = 39/25",
+      "ratio": null,
+      "raw": "39/25",
+      "tex": "39/25",
+      "word": null
+    },
+    "rev_Pmix": {
+      "auxiliary": false,
+      "key": "rev_Pmix",
+      "note": "mixed-branch target multiple P = 7/5",
+      "ratio": null,
+      "raw": "7/5",
+      "tex": "7/5",
+      "word": null
+    },
+    "rev_g1d_hi": {
+      "auxiliary": false,
+      "key": "rev_g1d_hi",
+      "note": "two-dilutive g1 upper pct",
+      "ratio": null,
+      "raw": "17.01",
+      "tex": "17.01\\%",
+      "word": null
+    },
+    "rev_g1d_lo": {
+      "auxiliary": false,
+      "key": "rev_g1d_lo",
+      "note": "two-dilutive g1 lower pct",
+      "ratio": null,
+      "raw": "17.00",
+      "tex": "17.00\\%",
+      "word": null
+    },
+    "rev_g1m_hi": {
+      "auxiliary": false,
+      "key": "rev_g1m_hi",
+      "note": "mixed-branch g1 upper pct",
+      "ratio": null,
+      "raw": "7.81",
+      "tex": "7.81\\%",
+      "word": null
+    },
+    "rev_g1m_lo": {
+      "auxiliary": false,
+      "key": "rev_g1m_lo",
+      "note": "mixed-branch g1 lower pct",
+      "ratio": null,
+      "raw": "7.80",
+      "tex": "7.80\\%",
+      "word": null
+    },
+    "rev_g2d_hi": {
+      "auxiliary": false,
+      "key": "rev_g2d_hi",
+      "note": "two-dilutive g2 upper pct",
+      "ratio": null,
+      "raw": "38.53",
+      "tex": "38.53\\%",
+      "word": null
+    },
+    "rev_g2d_lo": {
+      "auxiliary": false,
+      "key": "rev_g2d_lo",
+      "note": "two-dilutive g2 lower pct",
+      "ratio": null,
+      "raw": "38.52",
+      "tex": "38.52\\%",
+      "word": null
+    },
+    "rev_g2m_hi": {
+      "auxiliary": false,
+      "key": "rev_g2m_hi",
+      "note": "mixed-branch g2 upper pct",
+      "ratio": null,
+      "raw": "48.41",
+      "tex": "48.41\\%",
+      "word": null
+    },
+    "rev_g2m_lo": {
+      "auxiliary": false,
+      "key": "rev_g2m_lo",
+      "note": "mixed-branch g2 lower pct",
+      "ratio": null,
+      "raw": "48.40",
+      "tex": "48.40\\%",
+      "word": null
+    },
+    "shock_buf_bps": {
+      "auxiliary": false,
+      "key": "shock_buf_bps",
+      "note": "starting CET1 buffer above 10% floor in basis points",
+      "ratio": null,
+      "raw": "350",
+      "tex": "350",
+      "word": "three hundred fifty"
+    },
+    "shock_par_amp": {
+      "auxiliary": false,
+      "key": "shock_par_amp",
+      "note": "exact par amplification 1.0000 under self-funding 2.5% shock",
+      "ratio": null,
+      "raw": "1.0000",
+      "tex": "1.0000",
+      "word": null
+    },
+    "shock_pf_hi": {
+      "auxiliary": false,
+      "key": "shock_pf_hi",
+      "note": "pre-floor 2.5% shock amplification upper bound",
+      "ratio": null,
+      "raw": "1.0373",
+      "tex": "1.0373",
+      "word": null
+    },
+    "shock_pf_lo": {
+      "auxiliary": false,
+      "key": "shock_pf_lo",
+      "note": "pre-floor 2.5% shock amplification lower bound",
+      "ratio": null,
+      "raw": "1.0372",
+      "tex": "1.0372",
+      "word": null
+    },
+    "shock_post_cet1": {
+      "auxiliary": false,
+      "key": "shock_post_cet1",
+      "note": "post-shock CET1 ratio after 2.5% charge-off",
+      "ratio": null,
+      "raw": "11.0",
+      "tex": "11.0\\%",
+      "word": null
+    },
+    "t11_L_pct": {
+      "auxiliary": false,
+      "key": "t11_L_pct",
+      "note": "cone lower bound L",
+      "ratio": null,
+      "raw": "14.50",
+      "tex": "14.50\\%",
+      "word": null
+    },
+    "t11_UB_pct": {
+      "auxiliary": false,
+      "key": "t11_UB_pct",
+      "note": "cone upper bound U_B",
+      "ratio": null,
+      "raw": "18.00",
+      "tex": "18.00\\%",
+      "word": null
+    },
+    "t11_biasB": {
+      "auxiliary": false,
+      "key": "t11_biasB",
+      "note": "Bank B exact valuation distortion",
+      "ratio": null,
+      "raw": "1/3",
+      "tex": "1/3",
+      "word": null
+    },
+    "t11_clip_L_pct": {
+      "auxiliary": false,
+      "key": "t11_clip_L_pct",
+      "note": "clipped witness L",
+      "ratio": null,
+      "raw": "-2.00",
+      "tex": "-2.00\\%",
+      "word": null
+    },
+    "t11_clip_w_eff_pct": {
+      "auxiliary": false,
+      "key": "t11_clip_w_eff_pct",
+      "note": "clipped effective width",
+      "ratio": null,
+      "raw": "4.00",
+      "tex": "4.00\\%",
+      "word": null
+    },
+    "t11_clip_w_full_pct": {
+      "auxiliary": false,
+      "key": "t11_clip_w_full_pct",
+      "note": "unclipped full width",
+      "ratio": null,
+      "raw": "6.00",
+      "tex": "6.00\\%",
+      "word": null
+    },
+    "t11_inversions": {
+      "auxiliary": false,
+      "key": "t11_inversions",
+      "note": "inversions in exhaustive two-bank grid",
+      "ratio": null,
+      "raw": "101",
+      "tex": "101",
+      "word": "one hundred one"
+    },
+    "t11_mnB": {
+      "auxiliary": false,
+      "key": "t11_mnB",
+      "note": "Bank B naive P/TBV",
+      "ratio": null,
+      "raw": "26/21",
+      "tex": "26/21",
+      "word": null
+    },
+    "t11_mtA": {
+      "auxiliary": false,
+      "key": "t11_mtA",
+      "note": "Bank A true P/TBV",
+      "ratio": null,
+      "raw": "10/7",
+      "tex": "10/7",
+      "word": null
+    },
+    "t11_mtB": {
+      "auxiliary": false,
+      "key": "t11_mtB",
+      "note": "Bank B true P/TBV",
+      "ratio": null,
+      "raw": "11/7",
+      "tex": "11/7",
+      "word": null
+    },
+    "t11_pairs": {
+      "auxiliary": false,
+      "key": "t11_pairs",
+      "note": "exhaustive admissible two-bank pairs checked",
+      "ratio": null,
+      "raw": "2412",
+      "tex": "2412",
+      "word": "two thousand four hundred twelve"
+    },
+    "t11_rotA": {
+      "auxiliary": false,
+      "key": "t11_rotA",
+      "note": "Bank A opening pre-payout ROTCE proxy",
+      "ratio": null,
+      "raw": "13/100",
+      "tex": "13.00\\%",
+      "word": null
+    },
+    "t11_rotB_fr": {
+      "auxiliary": false,
+      "key": "t11_rotB_fr",
+      "note": "Bank B opening pre-payout ROTCE proxy exact fraction",
+      "ratio": null,
+      "raw": "7/60",
+      "tex": "7/60",
+      "word": null
+    },
+    "t11_rotB_hi": {
+      "auxiliary": false,
+      "key": "t11_rotB_hi",
+      "note": "Bank B ROTCE upper pct",
+      "ratio": null,
+      "raw": "11.67",
+      "tex": "11.67\\%",
+      "word": null
+    },
+    "t11_rotB_lo": {
+      "auxiliary": false,
+      "key": "t11_rotB_lo",
+      "note": "Bank B ROTCE lower pct",
+      "ratio": null,
+      "raw": "11.66",
+      "tex": "11.66\\%",
+      "word": null
+    },
+    "t11_width_pct": {
+      "auxiliary": false,
+      "key": "t11_width_pct",
+      "note": "full cone width (theta-1)(r-r0)",
+      "ratio": null,
+      "raw": "3.50",
+      "tex": "3.50\\%",
+      "word": null
+    },
+    "witness_H1": {
+      "auxiliary": false,
+      "key": "witness_H1",
+      "note": "first knot H^(1) in witness box",
+      "ratio": null,
+      "raw": "4/5",
+      "tex": "4/5",
+      "word": null
+    },
+    "witness_H2": {
+      "auxiliary": false,
+      "key": "witness_H2",
+      "note": "second knot H^(2) derived from witness knot sum",
+      "ratio": null,
+      "raw": "44/25",
+      "tex": "44/25",
+      "word": null
+    },
+    "witness_ks": {
+      "auxiliary": false,
+      "key": "witness_ks",
+      "note": "k* printed by Section 1 witness box",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "witness_lines": {
+      "auxiliary": false,
+      "key": "witness_lines",
+      "note": "Python statements in Section 1 witness box",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "witness_mu2": {
+      "auxiliary": false,
+      "key": "witness_mu2",
+      "note": "mu_{k*+1} tie value printed by witness box",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": null
+    },
+    "witness_phys_lines": {
+      "auxiliary": false,
+      "key": "witness_phys_lines",
+      "note": "physical line count of Section 1 witness box",
+      "ratio": null,
+      "raw": "twelve physical lines",
+      "tex": "twelve physical lines",
+      "word": null
+    },
+    "witness_tie_diff": {
+      "auxiliary": false,
+      "key": "witness_tie_diff",
+      "note": "pv(H^(1)) - pv(H^(2)) exact tie zero",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": null
+    }
+  }
+}
