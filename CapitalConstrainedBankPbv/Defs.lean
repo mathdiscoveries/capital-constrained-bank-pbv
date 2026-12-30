@@ -31,12 +31,12 @@ noncomputable section
 
 namespace CapitalConstrainedBankPbv
 
-/-- Standing parameter domain assumptions for the `N`-period regulated bank valuation model. -/
+/-- Standing parameter domain assumptions for the deterministic `N`-period regulated bank valuation model. -/
 def ValidOperatingParams (N : ℕ) (A₀ cBar rho r0 r lam g gT : ℝ) : Prop :=
   1 ≤ N ∧ 0 < A₀ ∧ 0 < cBar ∧ 0 < rho ∧ 0 < r ∧ 0 ≤ r0 ∧ r0 < r ∧ 0 < lam ∧
     -1 < g ∧ -1 < gT ∧ gT < min r (rho / cBar)
 
-/-- Stage-1 risk-weighted assets `A_t = A₀ (1 + g)^t` at period `t`. -/
+/-- Stage-1 risk-weighted assets `A_t = A₀ (1 + g)^t` at period `t`, an exogenous path that neither the capital policy nor an equity shock changes. -/
 def rwa (A₀ g : ℝ) (t : ℕ) : ℝ :=
   A₀ * (1 + g) ^ t
 
@@ -53,7 +53,7 @@ def headroomSurplus (K₀ A₀ cBar rho g : ℝ) : ℕ → ℝ
   | 0 => K₀ - cBar * A₀
   | t + 1 => (rho - cBar * g) * rwa A₀ g t
 
-/-- Raw post-adjustment capital feasibility predicate with hard CET1 floor `K_t^+ ≥ c̄ A_t`. -/
+/-- Raw post-adjustment capital feasibility predicate with hard CET1 floor `K_t^+ ≥ c̄ A_t` (tangible common equity is identified with CET1 capital; every shortfall must be funded, with no default option). -/
 def IsRawFeasiblePlan {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ)
     (Kplus d e : Fin (N + 1) → ℝ) : Prop :=
   (∀ t : Fin (N + 1), cBar * rwa A₀ g (t : ℕ) ≤ Kplus t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧
@@ -64,7 +64,7 @@ def IsRawFeasiblePlan {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ)
         (rho * rwa A₀ g (t : ℕ) + r0 * (Kplus t.castSucc - cBar * rwa A₀ g (t : ℕ))) -
         d t.succ + e t.succ)
 
-/-- Linear headroom balance feasibility predicate for `(H, d, e) ∈ ℝ_{≥ 0}^{3(N+1)}`. -/
+/-- Linear headroom balance feasibility predicate for `(H, d, e) ∈ ℝ_{≥ 0}^{3(N+1)}` (every shortfall must be funded: there is no default option; tangible common equity is identified with CET1 capital). -/
 def IsFeasiblePlan {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ)
     (H d e : Fin (N + 1) → ℝ) : Prop :=
   (∀ t : Fin (N + 1), 0 ≤ H t ∧ 0 ≤ d t ∧ 0 ≤ e t) ∧
@@ -73,7 +73,7 @@ def IsFeasiblePlan {N : ℕ} (K₀ A₀ cBar rho r0 g : ℝ)
     H t.succ - (1 + r0) * H t.castSucc + d t.succ - e t.succ =
       headroomSurplus K₀ A₀ cBar rho g ((t : ℕ) + 1))
 
-/-- Present value `V(H, d, e)` to initial shareholders under issuance friction `λ`. -/
+/-- Present value `V(H, d, e)` to initial shareholders under issuance friction `λ`: a payout returns `1`, an issued dollar costs `1 + λ` with no fixed cost or cap, and terminal headroom counts at par. -/
 def planValue {N : ℕ} (A₀ cBar rho r lam g gT : ℝ)
     (H d e : Fin (N + 1) → ℝ) : ℝ :=
   (∑ t : Fin (N + 1), (d t - (1 + lam) * e t) / (1 + r) ^ (t : ℕ)) +
@@ -149,23 +149,26 @@ def smoothPeakQ (N : ℕ) (RStar r lam gT x : ℝ) : ℝ :=
     ((1 + lam) * (RStar - r) / (1 + r)) *
       ∑ j ∈ Finset.Ico 1 N, ((N : ℝ) - (j : ℝ)) / x ^ j
 
-/-- Basel III critical average risk weight (CARW) threshold `w̄* = ℓ̄ / c̄`. -/
+/-- Basel III critical average risk weight (CARW) threshold `w̄* = ℓ̄ / c̄`, for one equity numerator that must meet both floors, with total assets standing in for the leverage exposure. -/
 def carw (cBar lBar : ℝ) : ℝ :=
   lBar / cBar
 
-/-- Return on required capital `R_req(w̄) = (a_0 + a_1 w̄) / max(c̄ w̄, ℓ̄)` under dual CET1/SLR floors. -/
+/-- Return on required capital `R_req(w̄) = (a_0 + a_1 w̄) / max(c̄ w̄, ℓ̄)` under dual CET1/SLR floors.
+This is a stylized shared-capital, total-assets dual floor with affine asset return `a_0 + a_1 w̄`: one equity
+numerator must meet a risk-weighted floor `c̄ w̄ L` and an unweighted floor `ℓ̄ L`, and total assets `L` stand in
+for the leverage exposure. Positive `L` cancels, so it is not an argument. -/
 def returnOnReqCapital (a0 a1 cBar lBar w : ℝ) : ℝ :=
   (a0 + a1 * w) / max (cBar * w) lBar
 
-/-- Admissible self-funding risk-density domain `Ω(g_T) = {w̄ > 0 : R_req(w̄) > g_T}`. -/
+/-- Admissible self-funding risk-density domain `Ω(g_T) = {w̄ > 0 : R_req(w̄) > g_T}`, with the stylized shared-capital, total-assets dual floor and affine asset return of `returnOnReqCapital`. -/
 def selfFundingRiskDomain (a0 a1 cBar lBar gT : ℝ) : Set ℝ :=
   {w : ℝ | 0 < w ∧ gT < returnOnReqCapital a0 a1 cBar lBar w}
 
-/-- Steady-state zero-headroom P/TBV multiple `M_T(w̄) = (R_req(w̄) - g_T) / (r - g_T)`. -/
+/-- Steady-state zero-headroom P/TBV multiple `M_T(w̄) = (R_req(w̄) - g_T) / (r - g_T)`, with the stylized shared-capital, total-assets dual floor and affine asset return of `returnOnReqCapital`. -/
 def steadyStateMultiple (a0 a1 cBar lBar r gT w : ℝ) : ℝ :=
   (returnOnReqCapital a0 a1 cBar lBar w - gT) / (r - gT)
 
-/-- True CET1-constrained justified P/TBV multiple at `g = g_T` and `c_0 ≥ c̄`. -/
+/-- True CET1-constrained justified P/TBV multiple at `g = g_T` and `c_0 ≥ c̄`, where opening excess equity is paid out immediately at par. -/
 def trueMultiple (cBar r gT c0 RStar : ℝ) : ℝ :=
   1 + (cBar / c0) * ((RStar - r) / (r - gT))
 
@@ -177,7 +180,7 @@ def reportedRotce (cBar r0 c0 RStar : ℝ) : ℝ :=
 def naiveMultiple (cBar r0 r gT c0 RStar : ℝ) : ℝ :=
   (reportedRotce cBar r0 c0 RStar - gT) / (r - gT)
 
-/-- Equity-value loss `L(ξ) = V_N^*(K₀, A₀) - V_N^*(K₀ - ξ A₀, A₀)` from an instantaneous charge-off shock `ξ A₀`. -/
+/-- Equity-value loss `L(ξ) = V_N^*(K₀, A₀) - V_N^*(K₀ - ξ A₀, A₀)` from an instantaneous charge-off shock `ξ A₀`, with the path of risk-weighted assets held fixed. -/
 noncomputable def shockLoss (N : ℕ) (K₀ A₀ cBar rho r0 r lam g gT xi : ℝ) : ℝ :=
   optValue N K₀ A₀ cBar rho r0 r lam g gT -
     optValue N (K₀ - xi * A₀) A₀ cBar rho r0 r lam g gT

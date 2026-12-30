@@ -76,12 +76,12 @@
     },
     {
       "path": "CapitalConstrainedBankPbv/Defs.lean",
-      "source_sha256": "73b593edc31def60ae7311902968046509fadc546537726fce64ed7702810265",
-      "source_lines": 196,
-      "reader_sha256": "73b593edc31def60ae7311902968046509fadc546537726fce64ed7702810265",
-      "reader_lines": 196,
+      "source_sha256": "9cd885e4dcf829362f3179c5c2e16621b02df2306c0b8dc1d7a2255e3b88acb8",
+      "source_lines": 199,
+      "reader_sha256": "9cd885e4dcf829362f3179c5c2e16621b02df2306c0b8dc1d7a2255e3b88acb8",
+      "reader_lines": 199,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "9ee24d8e5d21f783c12a3c4bd0db42661a85be00750f68b0881373dfb873bee5",
+      "dossier_sha256": "73b593edc31def60ae7311902968046509fadc546537726fce64ed7702810265",
       "dossier_code_sha256": "de68ef97683238373d6fcb1d9ae10e7eeeb9bd71f57ad9b0c0938c60e750d535",
       "dossier_doc_slots": [
         [
@@ -244,6 +244,10 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "73b593edc31def60ae7311902968046509fadc546537726fce64ed7702810265",
+        "9ee24d8e5d21f783c12a3c4bd0db42661a85be00750f68b0881373dfb873bee5"
       ]
     },
     {
@@ -525,28 +529,28 @@
     },
     {
       "path": "CapitalConstrainedBankPbv/fidelity.json",
-      "source_sha256": "5bba6f0129b2ba5531e496db081aa77d0e19dfa3789e73042bbeba18de4faf96",
-      "source_lines": 2123,
-      "reader_sha256": "c64d51feb576bf5255daf3d7911a1b7b3bf7ad5ecea89c87fa25611054d895f5",
-      "reader_lines": 1464,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "7a714e829ef9bdcf4a41376ccd0349034d4713b074a5a15b8bb197f257ee78c6",
+      "source_lines": 823,
+      "reader_sha256": "9c12c432b9ccb9b6c50f572604d1403baf6c2fc29dc17f3b05f10e9887d77f06",
+      "reader_lines": 788,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "CapitalConstrainedBankPbv/receipt.json",
-      "source_sha256": "82f96403ed838dfea18b9f5510d2576b42b620119857c29a27febddf79d92b3a",
-      "source_lines": 3766,
-      "reader_sha256": "08217786f17b31d81f9b6a6a1363ca5c6132448867be2fcc3200e235a943a335",
+      "source_sha256": "0330fcbf0dc1bc9cdd3fb5abe02eec71aeb65c38a773a84719027ac673744e4b",
+      "source_lines": 3785,
+      "reader_sha256": "b7eed7547004f85b115b186f5b96b81e45e36732eba4aae79cbab83f98d59bd5",
       "reader_lines": 3369,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "Challenge.lean",
-      "source_sha256": "52778daef3afe6404c8a7020929de7bdcdfffab9e5b7a3455ff63df841fd7575",
-      "source_lines": 664,
-      "reader_sha256": "52778daef3afe6404c8a7020929de7bdcdfffab9e5b7a3455ff63df841fd7575",
-      "reader_lines": 664,
+      "source_sha256": "c232d396c44f4864af4d645a74c226c4af807257df6a4b4227a00851947b5acd",
+      "source_lines": 668,
+      "reader_sha256": "c232d396c44f4864af4d645a74c226c4af807257df6a4b4227a00851947b5acd",
+      "reader_lines": 668,
       "summary": "Comments edited after the audit; Lean code unchanged.",
-      "dossier_sha256": "61634942650fbb224123601cbde82f52d8667cc12dd62c67073b1f191aa34519",
+      "dossier_sha256": "52778daef3afe6404c8a7020929de7bdcdfffab9e5b7a3455ff63df841fd7575",
       "dossier_code_sha256": "caf66ca30229e248dd1933ba8e167c257335e46f858ebc3a0d7f2403855d8928",
       "dossier_doc_slots": [
         [
@@ -774,15 +778,19 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "52778daef3afe6404c8a7020929de7bdcdfffab9e5b7a3455ff63df841fd7575",
+        "61634942650fbb224123601cbde82f52d8667cc12dd62c67073b1f191aa34519"
       ]
     },
     {
       "path": "README.md",
-      "source_sha256": "dc8770c726f2c13b914bba769462c7053fdf0bcddda7349b081d5d13c5ba042b",
-      "source_lines": 68,
-      "reader_sha256": "2659d8d5f40233c224e7a41ccd815695d0d5a978f887b183f16ca8a99874a717",
-      "reader_lines": 70,
-      "summary": "reader checksum note added"
+      "source_sha256": "cc7748b083a54af1cacd007e3b600fdadcaf80b47d739d52d746288d648ad0f2",
+      "source_lines": 70,
+      "reader_sha256": "dd09045b68a66bdc614dcded3a87e2cf46b1decb19de67042e5f8244262d1218",
+      "reader_lines": 72,
+      "summary": "standalone reader metadata export; reader prose normalized; reader checksum note added"
     },
     {
       "path": "formalization.yaml",
