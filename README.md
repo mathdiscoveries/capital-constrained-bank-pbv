@@ -1,4 +1,4 @@
-# CapitalConstrainedBankPbv (Lean 4)
+# Capital-constrained bank P/TBV: hoarding Bellman ladder, growth kink, ROTCE inversion (Lean 4)
 
 > Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -45,7 +45,7 @@ To verify `Challenge.lean` against `Solution.lean` via `comparator.json`, run th
 
 Key motivating and related works cited in the companion preprint and formalization metadata (all 23 bibliography entries verified live via Crossref, arXiv, OpenAlex, and official institutional publication pages):
 
-- J. Abad and A. Garcia Pascual, *Usability of Bank Capital Buffers: The Role of Market Expectations*, IMF Working Papers 2022/072 (2022), `doi:10.5089/9781616358938.001` (numerical bank valuation model linking CET1 buffer usability to market P/B expectations).
+- J. Abad and A. Garcia Pascual, *Usability of Bank Capital Buffers: The Role of Market Expectations*, IMF Working Papers 2022/021 (2022), `doi:10.5089/9781616358938.001` (numerical bank valuation model linking CET1 buffer usability to market P/B expectations).
 - J. Acosta-Smith, M. Grill, and J. H. Lang, *The leverage ratio, risk-taking and bank stability*, Journal of Financial Stability 74 (2024), 100833, `doi:10.1016/j.jfs.2020.100833` (empirical and analytical study of the Basel III leverage ratio and CARW threshold).
 - R. K. Ahuja and D. S. Hochbaum, *Technical Note: Solving Linear Cost Dynamic Lot-Sizing Problems in O(n log n) Time*, Operations Research 56(1) (2008), 255-261, `doi:10.1287/opre.1070.0508` (deterministic linear-cost dynamic lot-sizing context after carry-discounting headroom).
 - E. Bayraktar, E. Chevalier, V. Ly Vath, and Y. Wang, *Tractable bank capital structure: optimal control under Basel III constraints* (2026), `arXiv:2603.14557` (continuous-time stochastic singular-control PDE in the 1D asset-to-deposit ratio under Basel III constraints).
@@ -67,4 +67,4 @@ Key motivating and related works cited in the companion preprint and formalizati
 - M. Schechter, *Polyhedral functions and multiparametric linear programming*, Journal of Optimization Theory and Applications 53(2) (1987), 269-280, `doi:10.1007/BF00939219` (multiparametric linear-programming context for polyhedral piecewise-linear value functions).
 - Y. Wu, J. Guo, and L. Tang, *Optimal dividend strategies in discrete risk model with capital injections*, Applied Stochastic Models in Business and Industry 27(5) (2011), 557-566, `doi:10.1002/asmb.871` (stochastic discrete-time actuarial dividend and capital-injection model).
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

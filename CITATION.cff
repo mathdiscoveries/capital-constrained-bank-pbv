@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Capital-Constrained Bank Equity Valuation: Exact Hoarding-Horizon Bellman Ladders, Growth-Kink Phase Diagrams, and ROTCE Ranking Inversion"
+title: "Capital-constrained bank P/TBV: hoarding Bellman ladder, growth kink, ROTCE inversion"
 abstract: "Generated and checked by AI systems directed by the author. Lean 4 checks all 12 compared results, comprising six main theorems, four propositions, and two corollaries. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
